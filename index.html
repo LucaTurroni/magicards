@@ -142,15 +142,18 @@ select{appearance:none;-webkit-appearance:none;width:100%;height:52px;padding:0 
 .modes label:has(:checked) svg{color:var(--ac)}
 .modes label:has(:checked) i{border:7px solid var(--ac);background:#fff}
 .modes label:has(:focus-visible){outline:2px solid var(--ac);outline-offset:3px}
-#pad{position:relative;height:430px;overflow:hidden;border-radius:18px;background:var(--bg);border:1px solid var(--ln);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.q{position:absolute;inset:0;display:grid;grid-template:1fr 1fr/1fr 1fr}
-.q span{display:grid;place-items:center;font:400 58px/1 serif;color:#ffffff2e}
-.q span:nth-child(odd){border-right:1px dashed var(--ln)}.q span:nth-child(-n+2){border-bottom:1px dashed var(--ln)}
-.q .r{color:#ff4d6480}
-#pad>.clk{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:7px 16px;border-radius:13px;background:var(--s2);border:1px solid var(--ln);font-weight:600;font-size:21px;font-variant-numeric:tabular-nums}
-#res{margin-top:12px;min-height:48px}
-#res b{color:var(--ac);font-weight:600}
-
+/* Prova a schermo intero */
+.try{width:100%;margin-top:4px;border-color:var(--ac);color:var(--ac);background:#62dcff14}
+.q{position:absolute;inset:0;display:grid;grid-template:1fr 1fr/1fr 1fr;background:#0a0c11a6;pointer-events:none}
+.q span{display:grid;place-items:center;font:400 84px/1 serif;color:#ffffff73}
+.q span:nth-child(odd){border-right:1px dashed #ffffff40}.q span:nth-child(-n+2){border-bottom:1px dashed #ffffff40}
+.q .r{color:#ff6b7dcc}
+#tp{position:absolute;inset:auto 12px calc(16px + env(safe-area-inset-bottom));z-index:3;max-width:480px;margin:auto;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 14px;padding:13px 13px 13px 17px;border-radius:22px;background:#0a0c11f2;border:1px solid #ffffff24;pointer-events:none}
+#tp>div{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
+#tp strong{font-weight:600;color:var(--ac)}
+#tp .clk{font-variant-numeric:tabular-nums;font-weight:600}
+#tp p{grid-column:1;font-size:14px;line-height:1.4;color:#c9d1de;min-height:2.8em}
+#tp .btn{grid-area:1/2/3/3;pointer-events:auto;touch-action:manipulation}
 .tog{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:44px;cursor:pointer;position:relative;font-size:17px;font-weight:600;line-height:1.3}
 .tog input{position:absolute;opacity:0}
 .tog i{flex:none;position:relative;width:54px;height:32px;border-radius:16px;background:var(--ln);transition:background .15s}
@@ -269,7 +272,8 @@ canvas.shot{position:absolute;display:block}
 </main>
 
 <main id="attiva" class="page" hidden>
-  <div class="bar0"><div class="hd"><button class="back" type="button" aria-label="Indietro"><svg class="l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Attivazione</h1></div></div>
+  <div class="bar0"><div class="hd"><button class="back" type="button" aria-label="Indietro"><svg class="l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Attivazione</h1></div>
+    <button class="btn try" id="tryAct" type="button"><svg class="l" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>Prova a schermo intero</button></div>
   <div class="seg" role="radiogroup" aria-label="Cosa impostare" style="margin-bottom:14px">
     <label><input type="radio" name="tab" value="on" checked><span>Appare</span></label>
     <label><input type="radio" name="tab" value="off"><span>Va via</span></label>
@@ -287,10 +291,6 @@ canvas.shot{position:absolute;display:block}
     <div class="box"><label class="tog" for="cool"><span>Pausa prima della prossima carta</span><input type="checkbox" id="cool"><i></i></label>
       <p class="mut">Dopo che la carta è andata via, i gesti non ne fanno apparire un'altra.</p>
       <div class="f" id="coolRow" style="margin-top:8px"><label for="coolSec">Durata della pausa</label><output></output><input type="range" id="coolSec" min="1" max="60" step="1" data-u=" s"></div></div></div>
-  <div class="box"><h2>Prova qui</h2>
-    <div id="pad"><div class="q"><span class="r">♥&#xFE0E;</span><span class="r">♦&#xFE0E;</span><span>♣&#xFE0E;</span><span>♠&#xFE0E;</span></div><span class="clk"></span><img class="card" alt=""></div>
-    <p id="res" class="mut" aria-live="polite"></p>
-  </div>
 </main>
 
 <main id="istruzioni" class="page" hidden>
@@ -312,7 +312,10 @@ canvas.shot{position:absolute;display:block}
 
 <div id="foot" hidden><button id="start" type="button"><svg viewBox="0 0 24 24"><path d="M7 4.200v15.600a1 1 0 0 0 1.500.860l12.600-7.800a1 1 0 0 0 0-1.720L8.500 3.340A1 1 0 0 0 7 4.200z"/></svg>Avvia trucco</button><p id="ver"></p></div>
 
-<div id="trick" hidden><img class="card" alt="">
+<div id="trick" hidden>
+  <div class="q" id="quad" hidden><span class="r">♥&#xFE0E;</span><span class="r">♦&#xFE0E;</span><span>♣&#xFE0E;</span><span>♠&#xFE0E;</span></div>
+  <img class="card" alt="">
+  <div id="tp" hidden><div><strong id="tpT"></strong><span class="clk"></span></div><p id="tpS" aria-live="polite"></p><button class="btn pri" id="tpClose" type="button">Chiudi</button></div>
   <div id="pv" hidden><button class="btn" id="pvOrig" type="button">Originale</button><button class="btn" id="pvIn" type="button">Entra</button><button class="btn" id="pvOut" type="button">Esci</button><button class="btn pri" id="pvClose" type="button">Chiudi</button></div>
 </div>
 <button id="toast" type="button" role="alert" hidden></button>
@@ -476,7 +479,7 @@ const pickFx=(k,L)=>k==='caso'?(a=>a[Math.random()*a.length|0])(Object.keys(L).f
 
 /* ---------- Palco: un riquadro in cui la carta entra ed esce ---------- */
 const stage=el=>({el,card:el.querySelector('.card'),W:1,H:1,up:false,swipes:0,free:0});
-const trick=$('trick'),main=stage(trick),pad=stage($('pad'));
+const trick=$('trick'),main=stage(trick);
 let mini=null;
 function sizeCard(st,W,H){
   st.W=W;st.H=H;st.card.style.width=Math.min(W*S.cardW/100,H*.94*1200/1747)+'px';st.card.style.top=50+S.cardY+'%';
@@ -547,12 +550,12 @@ Object.assign(MI,{
   timer:'<circle cx="24" cy="26" r="15"/><path d="M24 17v9l6 4M19 5h10"/>'
 });
 const modeIcon=m=>`<svg class="l" viewBox="0 0 48 48" aria-hidden="true">${MI[m]}</svg>`;
-function gestures(st,{on,fired=()=>{},gone=()=>{},blocked=()=>{},tap=()=>{},any=()=>{}}){
+function gestures(st,{on,fired=()=>{},gone=()=>{},tap=()=>{},any=()=>{}}){
   const el=st.el,pts=new Map();let g=null,last=0;
   const at=e=>{const r=el.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
   const two=()=>{const[a,b]=[...pts.values()];return{d:Math.hypot(a.x-b.x,a.y-b.y),x:(a.x+b.x)/2,y:(a.y+b.y)/2}};
   const fire=(rank,x,y)=>{
-    const wait=st.free-performance.now();if(wait>0)return blocked(wait);
+    const wait=st.free-performance.now();if(wait>0)return;
     const l=x<el.clientWidth/2,t=y<el.clientHeight/2,s=t?(l?'H':'D'):(l?'C':'S');showCard(st,rank,s);fired(rank,s);last=0;
     clearTimeout(st.timer);if(S.off==='timer')st.timer=setTimeout(()=>{if(st.up)away()},(S.durIn+S.offSec)*1000)};
   const away=(dx,dy)=>{hideCard(st,dx,dy);st.free=S.cool?performance.now()+S.coolSec*1000:0;gone()};
@@ -595,26 +598,36 @@ function gestures(st,{on,fired=()=>{},gone=()=>{},blocked=()=>{},tap=()=>{},any=
   for(const t of['contextmenu','dragstart','selectstart'])el.addEventListener(t,e=>e.preventDefault());
 }
 let taps=0,lastTap=0;
-gestures(main,{on:()=>view==='trick',
+const testing=()=>view==='test';
+gestures(main,{on:()=>view==='trick'||testing(),
+  fired(r,s){if(testing())say(`${NAMES[r-1]} di ${SUITS[s]}`,(S.off==='timer'?`Aspetta ${sec(S.offSec)}: va via da sola.`:'Ora mandala via. '+OFFS[S.off][2]))},
+  gone(){if(testing())S.cool?countdown():say('Andata via','Puoi riprovare. '+howOn())},
   any(){goFull();try{if(!history.state)history.pushState(1,'')}catch{}},
-  tap(ok){const t=performance.now();taps=ok?(t-lastTap<500?taps+1:1):0;lastTap=t;if(taps>=6){taps=0;closeTrick()}}});
-let padT=0;
-const padReady=()=>{clearTimeout(padT);pad.free=0;hideCard(pad,0,0,true);$('res').textContent=howOn()};
-gestures(pad,{on:()=>true,
-  gone(){clearTimeout(padT);if(!S.cool)return void($('res').textContent='Andata via. '+howOn());
-    $('res').textContent=`Andata via. Pausa di ${sec(S.coolSec)}.`;padT=setTimeout(()=>$('res').textContent='Pausa finita. '+howOn(),S.coolSec*1000)},
-  blocked(ms){$('res').textContent=`Pausa in corso: ancora ${sec(Math.ceil(ms/1000))}.`},
-  fired(r,s){$('res').innerHTML=`<b>${NAMES[r-1]} di ${SUITS[s]}</b>, secondi ${two(r)}. ${OFFS[S.off][2]}`}});
+  tap(ok){if(testing())return;const t=performance.now();taps=ok?(t-lastTap<500?taps+1:1):0;lastTap=t;if(taps>=6){taps=0;closeTrick()}}});
+
+/* ---------- Prova dei gesti a schermo intero: stessi gesti ed effetti del trucco, con guida ---------- */
+let sayT=0;
+function say(t,m){clearTimeout(sayT);$('tpT').textContent=t;$('tpS').textContent=m}
+function countdown(){
+  const ms=main.free-performance.now();if(!testing())return;
+  if(ms<=0)return say('Pausa finita','Puoi riprovare. '+howOn());
+  say('Andata via',`Pausa: ancora ${sec(Math.ceil(ms/1000))} prima della prossima.`);sayT=setTimeout(countdown,ms%1000+20);
+}
+function resetTest(){clearTimeout(sayT);main.free=0;hideCard(main,0,0,true)}
+$('tryAct').addEventListener('click',()=>{resetTest();go('test');say('Falla apparire',howOn());goFull()});
+$('tpClose').addEventListener('click',()=>history.back());
 
 /* ---------- Disposizione ---------- */
 function layoutTrick(){
-  if(trick.hidden||!clean)return;
-  const W=trick.clientWidth,H=trick.clientHeight,w=clean.width,h=clean.height;let sx=W/w,sy=H/h;
+  if(trick.hidden)return;
+  const W=trick.clientWidth,H=trick.clientHeight;sizeCard(main,W,H);
+  if(!img)return void trick.querySelectorAll('.shot,.bar').forEach(e=>e.remove());   // prova senza sfondo
+  const w=clean.width,h=clean.height;let sx=W/w,sy=H/h;
   if(S.bgMode!=='color'&&Math.abs(sx/sy-1)>.06)sx=sy=Math.max(W/w,H<W?0:Math.min(H/h,W/w*1.25)); // rapporto diverso: niente deformazione
   clean.style.cssText=`width:${w*sx}px;height:${h*sy}px;left:${(W-w*sx)/2}px;top:0`;
   trick.querySelector('.bar')?.remove();
   if(clean.parentNode!==trick){trick.querySelector('canvas')?.remove();trick.prepend(clean)}
-  clean.after(makeBar(W,h*sy*S.barH/100));sizeCard(main,W,H);
+  clean.after(makeBar(W,h*sy*S.barH/100));
 }
 // Telefono in miniatura con sfondo e barra finta.
 function phone(box,maxW,maxH){
@@ -653,9 +666,9 @@ function layoutBg(){
   phone($('bgPh'),190,300);
   $('bgShot').hidden=S.bgMode==='color';$('bgColor').hidden=S.bgMode!=='color';$('pick').textContent=shot?'Cambia screenshot':'Carica screenshot';
 }
-const refresh=()=>{({home:layoutHome,sfondo:layoutBg,barra:layoutPrev,carta:layoutMini,trick:layoutTrick,preview:layoutTrick,attiva(){sizeCard(pad,pad.el.clientWidth,pad.el.clientHeight)},
+const refresh=()=>{({home:layoutHome,sfondo:layoutBg,barra:layoutPrev,carta:layoutMini,trick:layoutTrick,preview:layoutTrick,test:layoutTrick,
   istruzioni(){$('howMode').textContent=howOn();$('howOff').textContent=OFFS[S.off][2]+(S.cool?` Poi passano ${sec(S.coolSec)} prima che ne possa apparire un'altra.`:'')}})[view]?.()};
-const ro=new ResizeObserver(()=>{if(view==='trick'||view==='preview')layoutTrick()});ro.observe(trick);
+const ro=new ResizeObserver(()=>{if(['trick','preview','test'].includes(view))layoutTrick()});ro.observe(trick);
 let lastW=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lastW){lastW=innerWidth;refresh()}});
 
 /* ---------- Navigazione ---------- */
@@ -664,15 +677,15 @@ const PAGES=['home','sfondo','barra','carta','attiva','istruzioni'];
 function show(v){
   const changed=v!==view;view=v;
   for(const id of PAGES)$(id).hidden=id!==v;
-  const full=v==='trick'||v==='preview';trick.hidden=!full;$('foot').hidden=v!=='home';$('pv').hidden=v!=='preview';
-  if(v==='attiva')padReady();
+  const full=v==='trick'||v==='preview'||v==='test';trick.hidden=!full;$('foot').hidden=v!=='home';$('pv').hidden=v!=='preview';$('tp').hidden=$('quad').hidden=v!=='test';
   if(changed&&!full)scrollTo(0,0);
   fill();refresh();onIdle();
 }
-const go=v=>{try{if(v==='preview'||!history.state)history.pushState(1,'')}catch{}show(v)};
+const go=v=>{try{if(v==='preview'||v==='test'||!history.state)history.pushState(1,'')}catch{}show(v)};
 addEventListener('popstate',()=>{
   if(view==='trick'){try{history.pushState(1,'')}catch{}}      // durante il trucco "indietro" non esce
   else if(view==='preview')closePreview();
+  else if(view==='test'){resetTest();exitFull();show('attiva')}
   else if(view!=='home')show('home');
 });
 document.querySelectorAll('.back').forEach(b=>b.addEventListener('click',()=>history.back()));
@@ -756,7 +769,7 @@ for(const e of FIELDS)e.addEventListener('input',()=>{
   if(e.id==='fxIn')return showCard(mini,12,'H');
   if(e.id==='fxOut'){const go=()=>hideCard(mini,1,0);if(mini.up)go();else{layoutMini();mini.card.style.visibility='visible';mini.up=true;setTimeout(go,250)}return}
   if(e.id==='durIn'||e.id==='durOut')return;
-  if(view==='attiva')return padReady();
+  if(view==='attiva')return;
   if(view==='carta'){mini.up=true;stopAnim(mini);sizeCard(mini,mini.W,mini.H);mini.card.style.visibility='visible';mini.card.style.transform=T(mini);return}
   cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{if(e.id==='barH'&&img)buildClean();layoutPrev()});
 });
@@ -766,8 +779,8 @@ radios('bg').forEach(e=>e.addEventListener('change',()=>{S.bgMode=e.value;save()
 const setColor=v=>{S.color=v;S.bgMode='color';save();setSource();fill();refresh()};
 radios('color').forEach(e=>e.addEventListener('change',()=>setColor(e.value)));
 $('custom').addEventListener('input',e=>setColor(e.target.value));
-for(const n of['mode','off'])radios(n).forEach(e=>e.addEventListener('change',()=>{S[n]=e.value;save();fill();padReady()}));
-radios('when').forEach(e=>e.addEventListener('change',()=>{S.when={...S.when,[S.mode]:e.value};save();fill();padReady()}));
+for(const n of['mode','off'])radios(n).forEach(e=>e.addEventListener('change',()=>{S[n]=e.value;save();fill()}));
+radios('when').forEach(e=>e.addEventListener('change',()=>{S.when={...S.when,[S.mode]:e.value};save();fill()}));
 radios('tab').forEach(e=>e.addEventListener('change',()=>{$('modes').hidden=e.value!=='on';$('offBox').hidden=e.value!=='off';fill()}));
 let tt=0;
 function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,7000)}
