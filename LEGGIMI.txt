@@ -1,0 +1,8 @@
+TREDICI - installazione su Android
+1. Crea un repository su GitHub e carica nella radice tutto il contenuto di questo zip (compresa la cartella cards).
+2. Settings > Pages > Deploy from a branch > main > / (root).
+3. Apri il link in Chrome sul telefono e scegli menu > Aggiungi a schermata Home > Installa.
+4. Avvia l'app dall'icona. Dopo il primo avvio funziona anche offline.
+
+Se modifichi i file, cambia il numero di versione in cima a sw.js.
+Carte: Vector Playing Cards di Byron Knoll, pubblico dominio.

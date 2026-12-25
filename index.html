@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Tredici</title>
+<meta name="claude:search" content="Gioco di prestigio per telefono: carichi uno screenshot, l'app lo mostra a schermo intero con una barra di stato finta e, con uno swipe, fa apparire una carta da gioco. Trucco di magia con le carte, card trick, finta schermata home.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<!--PWA-->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!--/PWA-->
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141012);--ink:light-dark(#17120f,#f6efec);--soft:light-dark(#f4ecea,#241c1f);--mute:light-dark(#6a5c58,#b7a7a3);--red:#d00d1b;--redink:light-dark(#b90a17,#ff7a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{overscroll-behavior:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,Roboto,sans-serif}
+h1,h2{font-family:Georgia,"Noto Serif",serif;line-height:1.1;margin:0;font-weight:700}
+h1{font-size:40px}h2{font-size:24px;margin-bottom:14px}
+p{margin:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Schermata opzioni */
+#options{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+.top{background:var(--red);color:#fff;padding:calc(26px + env(safe-area-inset-top)) 20px 26px}
+.in{max-width:520px;margin:auto}
+.top p{margin:6px 0 18px}
+section{padding:28px 20px 0}
+.pick{display:grid;place-items:center;text-align:center;min-height:210px;padding:24px;border:2px dashed #fff;border-radius:14px;cursor:pointer;font-size:18px;font-weight:600}
+.pick small{display:block;font-size:15px;font-weight:400;margin-top:4px}
+.pick:focus-within,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+#prev{position:relative;height:120px;overflow:hidden;border-radius:14px;background:#000}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.btn{font-family:inherit;font-size:15px;font-weight:600;line-height:1.2;min-height:48px;padding:8px 12px;border:2px solid #fff;border-radius:10px;background:none;color:#fff;display:grid;place-items:center;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.f{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:9px 0}
+.f output{color:var(--mute);font-variant-numeric:tabular-nums}
+.f input[type=range]{grid-column:1/-1;width:100%;height:36px;margin:0;accent-color:var(--red)}
+.f select{font-family:inherit;font-size:16px;min-height:44px;padding:0 10px;border:1px solid var(--mute);border-radius:9px;background:var(--bg);color:var(--ink)}
+.f.s{align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0 12px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0}
+.chips span{display:grid;place-items:center;min-height:44px;padding:0 15px;border-radius:22px;background:var(--soft)}
+.chips input:checked+span{background:var(--ink);color:var(--bg)}
+.chips input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.map{display:grid;grid-template-columns:1fr 1fr;gap:3px;border-radius:14px;overflow:hidden}
+.map div{background:var(--soft);padding:16px 12px;text-align:center}
+.map b{display:block;font:44px/1 Georgia,serif}
+.map .r b{color:var(--redink)}
+.vals{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:16px 0 0;padding:0;list-style:none;text-align:center}
+.vals li{background:var(--soft);border-radius:9px;padding:8px 2px}
+.vals b{font-family:Georgia,serif;font-size:19px}
+.how{margin:18px 0 0;padding-left:20px}.how li{margin-bottom:8px}
+.go{position:fixed;inset:auto 0 0;padding:12px 20px calc(14px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--soft);z-index:2}
+.go button{display:block;width:100%;max-width:520px;margin:auto;min-height:58px;border:0;border-radius:12px;background:var(--red);color:#fff;font:700 19px system-ui,Roboto,sans-serif;cursor:pointer}
+.go button:disabled{background:var(--soft);color:var(--mute)}
+#err{margin-top:12px;font-weight:600}
+
+/* Schermata trucco */
+#trick{position:fixed;inset:0;background:#000;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+canvas.shot{position:absolute;display:block}
+#card{position:absolute;left:50%;top:50%;border-radius:4.6%/3.2%;box-shadow:0 2vmin 7vmin rgba(0,0,0,.55);transform:translate(-200vw,-50%);pointer-events:none;visibility:hidden}
+
+/* L'anteprima resta visibile mentre si regolano i cursori */
+.top.on{position:sticky;z-index:2;padding-bottom:14px}
+
+/* Barra di stato finta */
+.bar{position:absolute;left:0;top:0;width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-family:Roboto,system-ui,sans-serif;font-weight:500;line-height:1;white-space:nowrap;pointer-events:none}
+.bar .clk{font-variant-numeric:tabular-nums;grid-row:1}
+.bar .ico{grid-row:1;display:flex;align-items:center;gap:.32em}
+.bar svg{height:1.12em;width:auto;display:block;fill:currentColor}
+.bar .pc{font-size:.9em}
+</style>
+</head>
+<body>
+
+<main id="options" hidden>
+  <div class="top"><div class="in">
+    <h1>Tredici</h1>
+    <p id="lead">Carica lo screenshot della tua schermata home.</p>
+    <label class="pick" id="pick"><input type="file" id="file" accept="image/*"><span>Scegli lo screenshot<small>Resta solo su questo telefono</small></span></label>
+    <div id="has" hidden>
+      <div id="prev"></div>
+      <div class="row2">
+        <button class="btn" id="cmp" type="button">Tieni premuto: originale</button>
+        <label class="btn" for="file">Cambia screenshot</label>
+      </div>
+    </div>
+    <p id="err" role="alert" hidden></p>
+  </div></div>
+
+  <section id="set" hidden><div class="in">
+    <h2>Barra di stato</h2>
+    <div class="f"><label for="barH">Altezza da coprire</label><output></output><input type="range" id="barH" min="1.5" max="8" step="0.1" data-u="%"></div>
+    <div class="f"><label for="size">Dimensione testo</label><output></output><input type="range" id="size" min="10" max="20" step="0.5"></div>
+    <div class="f"><label for="padL">Margine sinistro</label><output></output><input type="range" id="padL" min="4" max="60" step="1"></div>
+    <div class="f"><label for="padR">Margine destro</label><output></output><input type="range" id="padR" min="4" max="60" step="1"></div>
+    <div class="f"><label for="dy">Spostamento verticale</label><output></output><input type="range" id="dy" min="-12" max="12" step="0.5"></div>
+    <div class="f s"><label for="pos">Orologio</label><select id="pos"><option value="l">A sinistra</option><option value="c">Al centro</option><option value="r">A destra</option></select></div>
+    <div class="f s"><label for="col">Colore</label><select id="col"><option value="auto">Automatico</option><option value="#fff">Bianco</option><option value="#111">Nero</option></select></div>
+    <div class="f s"><label for="bstyle">Batteria</label><select id="bstyle"><option value="v">Verticale</option><option value="h">Orizzontale</option></select></div>
+    <p style="margin-top:12px">Icone visibili</p>
+    <div class="chips" id="chips"></div>
+    <div class="f" id="batRow"><label for="bat">Carica mostrata</label><output></output><input type="range" id="bat" min="1" max="100" step="1" data-u="%"></div>
+    <h2 style="margin-top:22px">Carta</h2>
+    <div class="f"><label for="cardW">Larghezza</label><output></output><input type="range" id="cardW" min="40" max="98" step="1" data-u="%"></div>
+  </div></section>
+
+  <section><div class="in">
+    <h2>Dove inizia lo swipe: il seme</h2>
+    <div class="map">
+      <div class="r"><b>♥︎</b>Alto sinistra, cuori</div><div class="r"><b>♦︎</b>Alto destra, quadri</div>
+      <div><b>♣︎</b>Basso sinistra, fiori</div><div><b>♠︎</b>Basso destra, picche</div>
+    </div>
+    <h2 style="margin-top:28px">Secondi: il valore</h2>
+    <ul class="vals" id="vals"></ul>
+    <h2 style="margin-top:28px">Gesti</h2>
+    <ul class="how">
+      <li>Swipe verso destra: appare la carta. Contano secondi e punto in cui appoggi il dito.</li>
+      <li>Due swipe in qualsiasi direzione: la carta sparisce.</li>
+      <li>Sei tocchi rapidi: torni qui.</li>
+      <li>Parti a un dito di distanza dai bordi, altrimenti Android interpreta il gesto come "indietro".</li>
+    </ul>
+  </div></section>
+
+  <div class="go"><button id="start" type="button" disabled>Avvia trucco</button></div>
+</main>
+
+<div id="trick" hidden><img id="card" alt=""></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const RANKS=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+const NAMES=['Asso','2','3','4','5','6','7','8','9','10','Jack','Donna','Re'];
+const cardUrl=(rank,suit)=>`cards/${RANKS[rank-1]}${suit}.webp`;
+
+/* ---------- Memoria locale ---------- */
+const DEF={barH:4,size:14,padL:20,padR:18,dy:0,pos:'l',col:'auto',bstyle:'v',bat:76,cardW:86,
+  wifi:true,signal:true,net:false,pct:true,real:true,bt:false,mute:false,alarm:false};
+let S={...DEF};
+try{S={...DEF,...JSON.parse(localStorage.getItem('tredici')||'{}')}}catch{}
+const save=()=>{try{localStorage.setItem('tredici',JSON.stringify(S))}catch{}};
+const db=()=>new Promise((ok,no)=>{const r=indexedDB.open('tredici',1);
+  r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+async function putShot(blob){const d=await db();return new Promise((ok,no)=>{const t=d.transaction('f','readwrite');
+  t.objectStore('f').put(blob,'shot');t.oncomplete=ok;t.onerror=t.onabort=()=>no(t.error)})}
+async function getShot(){const d=await db();return new Promise((ok,no)=>{const r=d.transaction('f').objectStore('f').get('shot');
+  r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+
+/* ---------- Immagine: rimozione della barra originale ---------- */
+let img=null,clean=null,autoCol='#fff';
+const loadImg=blob=>new Promise((ok,no)=>{const u=URL.createObjectURL(blob),i=new Image();
+  i.onload=()=>ok(i);i.onerror=()=>{URL.revokeObjectURL(u);no(new Error('img'))};i.src=u});
+
+// Cerca la riga di orologio e icone in cima allo screenshot e ne stima l'altezza in %.
+function detectBar(){
+  const w=img.naturalWidth,h=img.naturalHeight,n=Math.round(h*.08);
+  const c=document.createElement('canvas');c.width=w;c.height=n;
+  const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0);
+  const d=g.getImageData(0,0,w,n).data,gap=Math.max(3,h*.004);
+  let y0=-1,y1=-1;
+  for(let y=0;y<n;y++){
+    let edges=0;
+    for(let x=1;x<w;x++){const i=(y*w+x)*4;
+      if(Math.abs(d[i]+d[i+1]+d[i+2]-d[i-4]-d[i-3]-d[i-2])>130)edges++}
+    if(edges>3){if(y0<0)y0=y;else if(y-y1>gap)break;y1=y}
+  }
+  const p=(y1+Math.max(y0,h*.004))/h*100;
+  return y0>0&&p>=1.8&&p<=6.5?Math.round(p*10)/10:4;
+}
+// Ricostruisce lo sfondo dietro la barra sfumando tra la prima riga e quella subito sotto.
+function buildClean(){
+  const w=img.naturalWidth,h=img.naturalHeight,b=Math.max(2,Math.round(h*S.barH/100));
+  clean=clean||document.createElement('canvas');clean.className='shot';clean.width=w;clean.height=h;
+  const g=clean.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0);
+  const row=y=>{const d=g.getImageData(0,Math.min(h-1,y),w,1).data,r=Math.max(2,Math.round(w*.012)),o=new Float32Array(w*3);
+    for(let k=0;k<3;k++){let s=0,c=0;
+      for(let x=-r;x<w;x++){if(x+r<w){s+=d[(x+r)*4+k];c++}if(x-r-1>=0){s-=d[(x-r-1)*4+k];c--}if(x>=0)o[x*3+k]=s/c}}
+    return o};
+  const A=row(0),B=row(b),out=g.createImageData(w,b),o=out.data;let lum=0;
+  for(let y=0;y<b;y++){const t=y/b;for(let x=0;x<w;x++){const i=(y*w+x)*4,j=x*3;
+    for(let k=0;k<3;k++)o[i+k]=A[j+k]*(1-t)+B[j+k]*t+Math.random()-.5;
+    o[i+3]=255;lum+=o[i]*.299+o[i+1]*.587+o[i+2]*.114}}
+  g.putImageData(out,0,0);
+  autoCol=lum/(w*b)>165?'#111':'#fff';
+}
+
+/* ---------- Barra finta ---------- */
+const I={
+  wifi:'<svg viewBox="0 0 24 24"><path d="M12 21.5 24 7A18.5 18.5 0 0 0 0 7z"/></svg>',
+  signal:'<svg viewBox="0 0 22 24"><path d="M22 2v19.5H1.5z"/></svg>',
+  bt:'<svg viewBox="4 0 16 24"><path d="M17.7 7.7 12 2h-1v7.6L6.4 5 5 6.4l5.6 5.6L5 17.6 6.4 19l4.6-4.6V22h1l5.7-5.7-4.3-4.3zM13 5.8l1.9 1.9L13 9.6zm1.9 10.5L13 18.2v-3.8z"/></svg>',
+  mute:'<svg viewBox="2 1 20 22"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zM18 14.7V11c0-3.1-1.6-5.6-4.5-6.3V4a1.5 1.5 0 0 0-3 0v.7c-.5.1-1 .3-1.4.5zM21 21.7 4.3 5 3 6.3l3.6 3.6V16l-2 2v1h11.7l3.4 3.4z"/></svg>',
+  alarm:'<svg viewBox="1 1 22 22"><path d="m22 5.7-4.6-3.9-1.3 1.6 4.6 3.8zM7.9 3.4 6.6 1.9 2 5.7l1.3 1.6zM12.5 8H11v6l4.8 2.9.7-1.2-4-2.4zM12 4a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 16a7 7 0 1 1 0-14 7 7 0 0 1 0 14z"/></svg>'
+};
+const batV=p=>`<svg viewBox="0 0 13 24"><path opacity=".38" d="M4 1h5v2h2.5A1.5 1.5 0 0 1 13 4.500v17a1.500 1.500 0 0 1-1.500 1.500h-10A1.500 1.500 0 0 1 0 21.500v-17A1.500 1.500 0 0 1 1.500 3H4z"/><rect x="0" y="${3+20*(1-p/100)}" width="13" height="${20*p/100}" rx="1.500"/></svg>`;
+const batH=p=>`<svg viewBox="0 0 28 24"><rect x="1" y="6" width="23" height="12.500" rx="3.500" fill="none" stroke="currentColor" stroke-width="1.300" opacity=".5"/><rect x="3" y="8" width="${19*p/100}" height="8.500" rx="2"/><path opacity=".5" d="M25.500 10v4.500q2-.6 2-2.250T25.500 10"/></svg>`;
+let realBat=null;
+const level=()=>S.real&&realBat!=null?realBat:S.bat;
+const secret=t=>Math.floor(t/1000)%13+1;         // 1…13, avanza di uno ogni secondo reale
+const two=n=>String(n).padStart(2,'0');
+let shown=1;
+function clockText(){const t=Date.now(),d=new Date(t);shown=secret(t);return `${two(d.getHours())}:${two(d.getMinutes())}:${two(shown)}`}
+function makeBar(W,h){
+  const u=W/412,e=document.createElement('div');e.className='bar';
+  const fs=S.size*u;
+  e.style.cssText=`height:${h}px;font-size:${fs}px;padding:0 ${S.padR*u}px 0 ${S.padL*u}px;color:${S.col==='auto'?autoCol:S.col};transform:translateY(${S.dy*u}px)`;
+  const p=level(),on=k=>S[k]?I[k]:'';
+  const clk=document.createElement('span');clk.className='clk';clk.textContent=clockText();
+  const ico=document.createElement('span');ico.className='ico';
+  ico.innerHTML=on('alarm')+on('bt')+on('mute')+on('wifi')+(S.net?'<span class="pc">5G</span>':'')+on('signal')
+    +(S.pct&&S.bstyle==='h'?`<span class="pc">${p}%</span>`:'')+(S.bstyle==='h'?batH(p):batV(p))+(S.pct&&S.bstyle==='v'?`<span class="pc">${p}%</span>`:'');
+  clk.style.gridColumn={l:1,c:2,r:3}[S.pos];
+  clk.style.justifySelf={l:'start',c:'center',r:'end'}[S.pos];
+  ico.style.gridColumn=S.pos==='r'?1:3;
+  ico.style.justifySelf=S.pos==='r'?'start':'end';
+  e.append(clk,ico);return e;
+}
+function tick(){
+  const s=clockText();document.querySelectorAll('.clk').forEach(c=>c.textContent=s);
+  setTimeout(tick,1000-Date.now()%1000+4);
+}
+
+/* ---------- Disposizione ---------- */
+const trick=$('trick'),card=$('card');
+let W=0,H=0;
+function layoutTrick(){
+  if(trick.hidden||!clean)return;
+  W=trick.clientWidth;H=trick.clientHeight;
+  const w=clean.width,h=clean.height;let sx=W/w,sy=H/h;
+  if(Math.abs(sx/sy-1)>.06)sx=sy=Math.max(W/w,H<W?0:Math.min(H/h,W/w*1.25)); // rapporto diverso: niente deformazione
+  clean.style.cssText=`width:${w*sx}px;height:${h*sy}px;left:${(W-w*sx)/2}px;top:0`;
+  trick.querySelector('.bar')?.remove();
+  if(clean.parentNode!==trick)trick.prepend(clean);
+  clean.after(makeBar(W,h*sy*S.barH/100));
+  card.style.width=Math.min(W*S.cardW/100,H*.94*1200/1747)+'px';
+}
+function layoutPrev(orig){
+  const p=$('prev');if($('has').hidden||!clean)return;
+  const w=p.clientWidth,k=w/clean.width;p.textContent='';
+  const c=document.createElement('canvas'),r=Math.min(3,devicePixelRatio||1);
+  c.width=w*r;c.height=120*r;c.style.cssText='position:absolute;width:100%;height:120px';
+  c.getContext('2d').drawImage(orig?img:clean,0,0,clean.width,120/k,0,0,w*r,120*r);
+  p.append(c);if(!orig)p.append(makeBar(w,clean.height*k*S.barH/100));
+}
+const refreshBar=()=>{trick.hidden?layoutPrev():layoutTrick()};
+const ro=new ResizeObserver(()=>trick.hidden?layoutPrev():layoutTrick());ro.observe(trick);ro.observe($('prev'));
+
+/* ---------- Schermo intero e schermo sempre acceso ---------- */
+let lock=null;
+const standalone=()=>matchMedia('(display-mode: fullscreen)').matches||navigator.standalone;
+async function goFull(){
+  if(!document.fullscreenElement&&!standalone()){
+    try{await document.documentElement.requestFullscreen?.({navigationUI:'hide'})}catch{}
+    try{await screen.orientation.lock('portrait')}catch{}
+  }
+  awake();
+}
+async function awake(){if(lock||document.hidden)return;
+  try{lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null)}catch{}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!trick.hidden)awake()});
+
+/* ---------- Trucco ---------- */
+let up=false,swipes=0,taps=0,lastTap=0,p0=null,guard=false;
+const preload=[];
+function openTrick(){
+  $('options').hidden=true;trick.hidden=false;scrollTo(0,0);
+  hideCard(0,0,true);taps=0;layoutTrick();
+  if(!preload.length)for(const s of 'HDCS')for(let r=1;r<=13;r++){const i=new Image();i.src=cardUrl(r,s);preload.push(i)}
+}
+function closeTrick(){
+  trick.hidden=true;$('options').hidden=false;
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  try{lock?.release()}catch{}
+  showOptions();
+}
+const EASE='cubic-bezier(.16,.84,.3,1)';
+async function showCard(rank,suit){
+  up=true;swipes=0;
+  card.src=cardUrl(rank,suit);card.alt='';card.dataset.card=RANKS[rank-1]+suit;
+  try{await card.decode()}catch{}
+  if(!up)return;
+  card.getAnimations().forEach(a=>a.cancel());
+  card.style.visibility='visible';card.style.transform='translate(-50%,-50%)';
+  card.animate([{transform:'translate(-170%,-46%) rotate(-14deg)'},{transform:'translate(-50%,-50%) rotate(0)'}],{duration:480,easing:EASE});
+}
+function hideCard(dx,dy,now){
+  up=false;swipes=0;
+  const end=()=>{if(!up)card.style.visibility='hidden'};
+  if(now){card.getAnimations().forEach(a=>a.cancel());return end()}
+  const m=Math.hypot(dx,dy)||1,D=Math.max(W,H)*1.1;
+  card.animate([{transform:'translate(-50%,-50%)'},{transform:`translate(calc(-50% + ${dx/m*D}px),calc(-50% + ${dy/m*D}px)) rotate(${dx/m*12}deg)`}],
+    {duration:340,easing:'cubic-bezier(.5,0,.8,.5)'}).finished.then(end,()=>{});
+}
+trick.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary)return;
+  p0={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp,rank:shown};   // valore letto quando appoggi il dito
+  try{trick.setPointerCapture(e.pointerId)}catch{}
+});
+trick.addEventListener('pointerup',e=>{
+  if(!p0||e.pointerId!==p0.id)return;
+  const s=p0;p0=null;goFull();
+  if(!guard){guard=true;try{history.pushState(null,'')}catch{}}
+  const dx=e.clientX-s.x,dy=e.clientY-s.y,d=Math.hypot(dx,dy);
+  if(d<14){
+    taps=e.timeStamp-lastTap<700?taps+1:1;lastTap=e.timeStamp;
+    if(taps>=6){taps=0;closeTrick()}
+    return;
+  }
+  taps=0;if(d<36)return;
+  if(up){if(++swipes>=2)hideCard(dx,dy);return}
+  if(dx>0&&dx>Math.abs(dy)){
+    const left=s.x<W/2,top=s.y<H/2;
+    showCard(s.rank,top?(left?'H':'D'):(left?'C':'S'));
+  }
+});
+trick.addEventListener('pointercancel',()=>p0=null);
+for(const t of['contextmenu','dragstart','selectstart'])trick.addEventListener(t,e=>e.preventDefault());
+addEventListener('popstate',()=>{if(!trick.hidden)try{history.pushState(null,'')}catch{}else guard=false});
+
+/* ---------- Opzioni ---------- */
+const CH={wifi:'Wi-Fi',signal:'Segnale',net:'5G',pct:'Percentuale',real:'Batteria reale',bt:'Bluetooth',mute:'Silenzioso',alarm:'Sveglia'};
+$('chips').innerHTML=Object.entries(CH).map(([k,v])=>`<label><input type="checkbox" id="${k}"><span>${v}</span></label>`).join('');
+$('vals').innerHTML=NAMES.map((n,i)=>`<li>${two(i+1)}<br><b>${n}</b></li>`).join('');
+const FIELDS=[...document.querySelectorAll('#set input,#set select')];
+function fill(){
+  for(const e of FIELDS){if(e.type==='checkbox')e.checked=S[e.id];else e.value=S[e.id];
+    if(e.type==='range')e.previousElementSibling.textContent=String(S[e.id]).replace('.',',')+(e.dataset.u||'')}
+  $('batRow').hidden=S.real&&realBat!=null;
+}
+let raf=0;
+for(const e of FIELDS)e.addEventListener('input',()=>{
+  S[e.id]=e.type==='checkbox'?e.checked:e.type==='range'?+e.value:e.value;save();fill();
+  cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{if(e.id==='barH')buildClean();layoutPrev()});
+});
+function showOptions(){
+  const ok=!!img;$('has').hidden=!ok;$('set').hidden=!ok;$('pick').hidden=ok;$('start').disabled=!ok;
+  $('lead').textContent=ok?'Regola la barra finta finché combacia con quella vera.':'Carica lo screenshot della tua schermata home.';
+  fill();if(ok)layoutPrev();
+  const t=document.querySelector('.top');t.classList.toggle('on',ok);t.style.top=ok?10-($('prev').getBoundingClientRect().top-t.getBoundingClientRect().top)+'px':'';
+}
+const err=m=>{$('err').textContent=m||'';$('err').hidden=!m};
+$('file').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;err();
+  let i;try{i=await loadImg(f)}catch{return err('Questo file non si apre come immagine. Prova con uno screenshot PNG o JPG.')}
+  if(img)URL.revokeObjectURL(img.src);
+  img=i;S.barH=detectBar();save();buildClean();showOptions();
+  try{await putShot(f);navigator.storage?.persist?.()}catch{err('Non riesco a salvare lo screenshot: al prossimo avvio dovrai ricaricarlo.')}
+});
+const cmp=$('cmp');
+cmp.addEventListener('pointerdown',()=>layoutPrev(true));
+for(const t of['pointerup','pointercancel','pointerleave'])cmp.addEventListener(t,()=>layoutPrev());
+cmp.addEventListener('contextmenu',e=>e.preventDefault());
+$('start').addEventListener('click',()=>{openTrick();goFull()});
+
+/* ---------- Avvio ---------- */
+(async()=>{
+  try{const b=await getShot();if(b){img=await loadImg(b);buildClean()}}catch{img=null}
+  if(img)openTrick();else{$('options').hidden=false;showOptions()}
+  tick();
+  try{const b=await navigator.getBattery(),f=()=>{realBat=Math.round(b.level*100);fill();refreshBar()};b.addEventListener('levelchange',f);f()}catch{}
+})();
+/*PWA*/
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+/*/PWA*/
+}
+</script>
+</body>
+</html>
