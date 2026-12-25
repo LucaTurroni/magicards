@@ -1,8 +1,12 @@
-TREDICI - installazione su Android
+MAGICARD - installazione su Android
 1. Crea un repository su GitHub e carica nella radice tutto il contenuto di questo zip (compresa la cartella cards).
 2. Settings > Pages > Deploy from a branch > main > / (root).
 3. Apri il link in Chrome sul telefono e scegli menu > Aggiungi a schermata Home > Installa.
 4. Avvia l'app dall'icona. Dopo il primo avvio funziona anche offline.
 
-Se modifichi i file, cambia il numero di versione in cima a sw.js.
+AGGIORNAMENTI
+Carica su GitHub i file modificati e aumenta il numero in version.js (es. 1.0.2), nello stesso commit.
+Al primo avvio con internet l'app scarica la nuova versione e si ricarica da sola.
+Se il trucco e' gia' iniziato, aspetta che torni alle opzioni o esci dall'app.
+Senza cambiare version.js l'aggiornamento non parte. Screenshot e impostazioni restano salvati.
 Carte: Vector Playing Cards di Byron Knoll, pubblico dominio.
