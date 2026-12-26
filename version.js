@@ -1,2 +1,2 @@
 // Unico punto da modificare a ogni aggiornamento.
-self.VERSION='1.1.2';
+self.VERSION='1.1.3';
