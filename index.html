@@ -164,6 +164,7 @@ select{appearance:none;-webkit-appearance:none;width:100%;height:52px;padding:0 
 .tog i::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}
 .tog :checked+i{background:var(--ac)}.tog :checked+i::after{transform:translateX(22px)}
 .tog :focus-visible+i{outline:2px solid var(--ac);outline-offset:3px}
+.grp{margin:34px 2px 0;padding-top:26px;border-top:1px solid var(--ln);font-size:20px;letter-spacing:-.01em}.bar0+.grp{margin-top:6px;padding-top:0;border:0}.grp+.seg,.grp+.box{margin-top:12px}
 .tog+p{margin-top:4px}
 #whenRow .seg{margin:12px 0;background:var(--bg)}
 
@@ -227,6 +228,9 @@ canvas.shot{position:absolute;display:block}
 .apps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 0;text-align:center;font-size:13px}.apps div{display:grid;justify-items:center;gap:7px}.apps i{display:grid;place-items:center;width:60px;height:60px;border-radius:19px;color:#fff}.apps.mono i{background:#ffffffe6!important;color:#23272f}
 .txt{font:600 30px/1.25 Sora,sans-serif;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere}
 
+/* Opacità comune, impostata sul livello */
+.wl .w{opacity:var(--wop,1)}
+
 /* Larghezza e altezza libere */
 .w>.in{position:absolute}.w>.in.mid{left:50%;top:50%}.w>.in.flow{left:0;top:0;transform-origin:0 0;display:grid;align-content:center}
 .w>.in.flow>.note{align-self:start;min-height:0}.w>.in.flow:has(>.note){align-content:start}.w>.in.flow>.apps{height:100%;align-content:space-evenly}
@@ -281,6 +285,7 @@ input.inp[type=color]{padding:5px;height:52px}input[type=color]::-webkit-color-s
 
 <main id="sfondo" class="page" hidden>
   <div class="bar0"><div class="hd"><button class="back" type="button" aria-label="Indietro"><svg class="l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Inserisci sfondo</h1></div><div id="bgPh"></div></div>
+  <h2 class="grp">Sfondo</h2>
   <div class="seg" role="radiogroup" aria-label="Tipo di sfondo">
     <label><input type="radio" name="bg" value="shot"><span>Screenshot</span></label>
     <label><input type="radio" name="bg" value="color"><span>Colore neutro</span></label>
@@ -293,10 +298,7 @@ input.inp[type=color]{padding:5px;height:52px}input[type=color]::-webkit-color-s
     <div class="sw" id="sw" role="radiogroup" aria-label="Colore"></div>
     <label style="display:block;margin-top:18px"><span style="display:block;margin-bottom:7px">Un altro colore</span><input type="color" id="custom"></label>
   </div>
-  <div class="box" id="widBox"><h2>Widget</h2>
-    <p class="mut" id="widT"></p>
-    <button class="btn try" id="goEdit" type="button" style="margin-top:14px"><svg class="l" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="4" y="14" width="7" height="6" rx="1.500"/><rect x="14" y="14" width="6" height="6" rx="1.500"/><path d="M17.500 4v7M14 7.500h7"/></svg>Aggiungi e sposta i widget</button>
-  </div>
+  <button class="btn" id="bgFull" type="button" style="width:100%;margin-top:14px"><svg class="l" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>Anteprima a schermo intero</button>
   <div class="box" id="adjBox"><h2>Ritocca lo sfondo</h2>
     <div class="f"><label for="zoom">Dimensione</label><output></output><input type="range" id="zoom" min="50" max="250" step="1" data-u="%"></div>
     <div class="f"><label for="offX">Sposta in orizzontale</label><output></output><input type="range" id="offX" min="-60" max="60" step="1" data-u="%"></div>
@@ -307,6 +309,17 @@ input.inp[type=color]{padding:5px;height:52px}input[type=color]::-webkit-color-s
     <label class="sel"><span>Colore dietro lo sfondo</span><input type="color" class="inp" id="back"></label>
     <p class="mut">Si vede se riduci l'opacità o rimpicciolisci lo sfondo.</p>
     <button class="btn" id="adjReset" type="button" style="width:100%;margin-top:14px">Annulla i ritocchi</button>
+  </div>
+  <h2 class="grp" id="widH">Widget</h2>
+  <div class="box" id="widBox">
+    <p class="mut" id="widT"></p>
+    <button class="btn try" id="goEdit" type="button" style="margin-top:14px"><svg class="l" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="4" y="14" width="7" height="6" rx="1.500"/><rect x="14" y="14" width="6" height="6" rx="1.500"/><path d="M17.500 4v7M14 7.500h7"/></svg>Aggiungi e sposta i widget</button>
+    <div class="f" id="wopRow" style="margin-top:14px"><label for="wop">Opacità di tutti i widget</label><output></output><input type="range" id="wop" min="10" max="100" step="1" data-u="%"></div>
+  </div>
+  <h2 class="grp">Schermo</h2>
+  <div class="box"><label class="tog" for="stay"><span>Schermo sempre acceso durante il trucco</span><input type="checkbox" id="stay"><i></i></label>
+    <p class="mut">Blocca lo spegnimento automatico e lo screensaver. Il tasto di accensione spegne comunque lo schermo.</p>
+    <p id="stayErr" style="margin-top:10px;font-size:15px;color:#ffb4bd" hidden></p>
   </div>
 </main>
 
@@ -448,7 +461,7 @@ function spareCard(rank,suit){
 /* ---------- Memoria locale ----------
    Le chiavi 'tredici' (vecchio nome) restano: così non si perdono i dati già salvati.
    Lo screenshot si salva come byte: su Android un File preso dalla galleria può diventare illeggibile dopo la chiusura. */
-const DEF={barH:4,size:14,padL:20,padR:18,dy:0,pos:'l',col:'auto',bstyle:'v',bat:76,cardW:86,cardY:0,fxIn:'sinistra',fxOut:'swipe',durIn:.5,durOut:.35,mode:'swipe',off:'swipe2',offSec:4,zoom:100,offX:0,offY:0,lum:100,opac:100,blur:0,back:'#000000',widgets:[],when:{swipe:'down',release:'up'},hold:true,holdSec:2,cool:true,coolSec:5,bgMode:'',color:'#000000',shotW:0,shotH:0,
+const DEF={barH:4,size:14,padL:20,padR:18,dy:0,pos:'l',col:'auto',bstyle:'v',bat:76,cardW:86,cardY:0,fxIn:'sinistra',fxOut:'swipe',durIn:.5,durOut:.35,mode:'swipe',off:'swipe2',offSec:4,zoom:100,offX:0,offY:0,lum:100,opac:100,blur:0,back:'#000000',widgets:[],wop:100,stay:true,when:{swipe:'down',release:'up'},hold:true,holdSec:2,cool:true,coolSec:5,bgMode:'',color:'#000000',shotW:0,shotH:0,
   wifi:true,signal:true,net:false,pct:true,real:true,bt:false,mute:false,alarm:false};
 let S={...DEF};
 const db=()=>new Promise((ok,no)=>{const r=indexedDB.open('tredici',1);
@@ -747,7 +760,7 @@ gestures(main,{on:()=>view==='trick'||testing(),
     else say(n,out);
   },
   gone(){if(testing())S.cool?countdown():say('Andata via','Puoi riprovare. '+howOn())},
-  any(){goFull();try{if(!history.state)history.pushState(1,'')}catch{}},
+  any(){goFull();keepOn();try{if(!history.state)history.pushState(1,'')}catch{}},
   tap(ok){if(testing())return;const t=performance.now();taps=ok?(t-lastTap<500?taps+1:1):0;lastTap=t;if(taps>=6){taps=0;closeTrick()}}});
 
 /* ---------- Prova dei gesti a schermo intero: stessi gesti ed effetti del trucco, con guida ---------- */
@@ -808,7 +821,7 @@ function layoutHome(){
   $('sCard').textContent=IN[S.fxIn];$('sAct').textContent=MODES[S.mode][0];
 }
 function layoutBg(){
-  phone($('bgPh'),170,img?270:190);$('adjBox').hidden=!img||S.bgMode==='color';$('widBox').hidden=!img;
+  phone($('bgPh'),170,img?270:190);$('adjBox').hidden=!img||S.bgMode==='color';$('widBox').hidden=$('widH').hidden=$('bgFull').hidden=!img;$('wopRow').hidden=!S.widgets.length;
   $('widT').textContent=S.widgets.length?`${S.widgets.length===1?'1 widget inserito':S.widgets.length+' widget inseriti'}.`:'Orologi, meteo, musica, note, icone e altro, da mettere dove vuoi.';
   $('bgShot').hidden=S.bgMode==='color';$('bgColor').hidden=S.bgMode!=='color';$('pick').textContent=shot?'Cambia screenshot':'Carica screenshot';
 }
@@ -825,7 +838,7 @@ function show(v){
   for(const id of PAGES)$(id).hidden=id!==v;
   const full=v==='trick'||v==='preview'||v==='test'||v==='edit';trick.classList.toggle('edit',v==='edit');if(v!=='edit'){$('scene').style.transform='';$('hs').hidden=true}$('ed').hidden=v!=='edit';trick.hidden=!full;$('foot').hidden=v!=='home';$('pv').hidden=v!=='preview';$('tp').hidden=$('quad').hidden=v!=='test';
   if(changed&&!full)scrollTo(0,0);
-  fill();refresh();onIdle();
+  fill();refresh();keepOn();onIdle();
 }
 const go=v=>{try{if(v==='preview'||v==='test'||v==='edit'||!history.state)history.pushState(1,'')}catch{}show(v)};
 addEventListener('popstate',()=>{
@@ -842,18 +855,28 @@ document.querySelectorAll('.page .back').forEach(b=>b.addEventListener('click',(
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
 
 /* ---------- Schermo intero e schermo sempre acceso ---------- */
-let lock=null;
 const standalone=()=>matchMedia('(display-mode: fullscreen)').matches||navigator.standalone;
 async function goFull(){
   if(!document.fullscreenElement&&!standalone()){
     try{await document.documentElement.requestFullscreen?.({navigationUI:'hide'})}catch{}
     try{await screen.orientation.lock('portrait')}catch{}
   }
-  awake();
 }
-async function awake(){if(lock||document.hidden)return;
-  try{lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null)}catch{}}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&view==='trick')awake()});
+// Tiene lo schermo acceso solo durante il trucco. Il sistema toglie il permesso quando l'app va in secondo piano: al ritorno si richiede.
+let lock=null,asking=false,stayBad='';
+const wantOn=()=>S.stay&&view==='trick'&&!document.hidden;
+async function keepOn(){
+  if(!wantOn()){if(lock){const l=lock;lock=null;l.release().catch(()=>{})}return}
+  if(lock||asking)return;
+  if(!navigator.wakeLock){stayBad='Questo browser non permette di tenere acceso lo schermo. Usa Chrome aggiornato.';return}
+  asking=true;
+  try{const l=await navigator.wakeLock.request('screen');lock=l;stayBad='';l.addEventListener('release',()=>{if(lock===l)lock=null})}
+  catch{stayBad='L\'ultima volta il telefono ha rifiutato di tenere acceso lo schermo. Controlla il risparmio energetico e il livello della batteria.'}
+  asking=false;if(!wantOn())keepOn();                         // uscito dal trucco mentre la richiesta era in corso
+}
+const stayInfo=()=>{$('stayErr').textContent=stayBad;$('stayErr').hidden=!stayBad||!S.stay};
+document.addEventListener('visibilitychange',keepOn);
+
 
 /* ---------- Trucco ---------- */
 const preload=[];
@@ -864,7 +887,7 @@ function openTrick(){
 const exitFull=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
 // Il tocco che chiude il trucco non deve premere il pulsante che compare sotto il dito.
 let deaf=0;addEventListener('click',e=>{if(performance.now()<deaf){e.stopPropagation();e.preventDefault()}},true);
-function closeTrick(){deaf=performance.now()+400;exitFull();try{lock?.release()}catch{}show('home')}
+function closeTrick(){deaf=performance.now()+400;exitFull();show('home');if(stayBad&&S.stay)toast(stayBad)}
 $('start').addEventListener('click',()=>{
   if(!img){toast('Prima scegli uno sfondo: uno screenshot oppure un colore.');go('sfondo');return}
   openTrick();goFull();
@@ -878,7 +901,7 @@ function preview(){
 }
 function closePreview(){orig(false);hideCard(main,0,0,true);exitFull();show(from)}
 function orig(on){if(!img)return;if(on)clean.getContext('2d').drawImage(img,0,0);else buildClean();trick.querySelectorAll('.bar,.wl').forEach(b=>b.style.visibility=on?'hidden':'')}
-$('full').addEventListener('click',preview);
+$('full').addEventListener('click',preview);$('bgFull').addEventListener('click',preview);
 $('bigCard').addEventListener('click',()=>{if(img)preview();else toast('Prima inserisci uno sfondo.')});
 $('pvClose').addEventListener('click',()=>history.back());
 $('pvIn').addEventListener('click',()=>showCard(main,12,'H'));
@@ -964,7 +987,7 @@ function tall(w,width){
   $('meas').append(d);const h=d.offsetHeight;d.remove();return h||1;
 }
 function widgetLayer(W,H){
-  const l=document.createElement('div'),u=W/412;l.className='wl';l.style.transform=`scale(${u})`;l.style.height=H/u+'px';
+  const l=document.createElement('div'),u=W/412;l.className='wl';l.style.transform=`scale(${u})`;l.style.height=H/u+'px';l.style.setProperty('--wop',S.wop/100);
   l.append(...S.widgets.filter(w=>WID[w.type]).map(widgetEl));return l;
 }
 const NUM=['zero','uno','due','tre','quattro','cinque','sei','sette','otto','nove','dieci','undici','dodici','tredici','quattordici','quindici','sedici','diciassette','diciotto','diciannove'],TEN=['','','venti','trenta','quaranta','cinquanta'];
@@ -1097,7 +1120,7 @@ $('sw').innerHTML=Object.entries(COLORS).map(([k,v])=>`<label><input type="radio
 const modeList=(o,n)=>Object.entries(o).map(([k,v])=>`<label><input type="radio" name="${n}" value="${k}">${modeIcon(k)}<span><strong>${v[0]}</strong><small>${v[1]}</small></span><i></i></label>`).join('');
 $('modes').innerHTML=modeList(MODES,'mode');$('offs').innerHTML=modeList(OFFS,'off');
 $('vals').innerHTML=NAMES.map((n,i)=>`<li>${two(i+1)}<b>${n}</b></li>`).join('');
-const FIELDS=[...document.querySelectorAll('#barra input,#barra select,#carta input,#carta select,#sfondo input[type=range],#back,#offSec,#hold,#holdSec,#cool,#coolSec')];
+const FIELDS=[...document.querySelectorAll('#barra input,#barra select,#carta input,#carta select,#sfondo input[type=range],#back,#stay,#offSec,#hold,#holdSec,#cool,#coolSec')];
 const radios=n=>document.querySelectorAll(`[name=${n}]`);
 function fill(){
   for(const e of FIELDS){
@@ -1108,6 +1131,7 @@ function fill(){
   radios('bg').forEach(e=>e.checked=e.value===(S.bgMode||'shot'));
   radios('color').forEach(e=>e.checked=e.value===S.color);$('custom').value=S.color;
   radios('mode').forEach(e=>e.checked=e.value===S.mode);radios('off').forEach(e=>e.checked=e.value===S.off);$('secRow').hidden=S.off!=='timer';
+  stayInfo();
   $('coolRow').hidden=!S.cool;$('holdBox').hidden=S.off==='timer';$('holdRow').hidden=!S.hold;$('dragNote').hidden=S.off!=='drag';$('whenRow').hidden=S.mode==='touch'||$('modes').hidden;$('wText').textContent=whenText();
   radios('when').forEach(e=>e.checked=e.value===S.when[S.mode]);
 }
@@ -1140,7 +1164,7 @@ for(const e of FIELDS)e.addEventListener('input',()=>{
   S[e.id]=e.type==='checkbox'?e.checked:e.type==='range'?+e.value:e.value;save();fill();
   if(e.id==='fxIn')return showCard(mini,12,'H');
   if(e.id==='fxOut'){const go=()=>hideCard(mini,1,0);if(mini.up)go();else{layoutMini();mini.card.style.visibility='visible';mini.up=true;setTimeout(go,250)}return}
-  if(e.id==='durIn'||e.id==='durOut')return;
+  if(e.id==='durIn'||e.id==='durOut'||e.id==='stay')return;
   if(view==='attiva')return;
   if(view==='carta'){mini.up=true;stopAnim(mini);sizeCard(mini,mini.W,mini.H);mini.card.style.visibility='visible';mini.card.style.transform=T(mini);return}
   cancelAnimationFrame(raf);
