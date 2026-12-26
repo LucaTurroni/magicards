@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Magicard</title>
-<meta name="claude:search" content="Gioco di prestigio per telefono: scegli uno screenshot o un colore come sfondo, l'app lo mostra a schermo intero con una barra di stato finta e, con un gesto, fa apparire una carta da gioco. Interfaccia scura con quattro aree: sfondo, opzioni sfondo, opzioni carta e attivazione. Trucco di magia con le carte, card trick, finta schermata home.">
+<meta name="claude:search" content="Gioco di prestigio per telefono: scegli uno screenshot o un colore come sfondo, l'app lo mostra a schermo intero con una barra di stato finta e, con un gesto, fa apparire una carta da gioco. Interfaccia scura con quattro aree: sfondo, opzioni timer, opzioni carta e attivazione. Trucco di magia con le carte, card trick, finta schermata home.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0a0c11">
 <!--PWA-->
@@ -97,6 +97,9 @@ input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;ba
 input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--ac) var(--p),var(--ln) var(--p))}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:#fff;border:7px solid var(--ac);box-shadow:0 3px 10px #0009}
 input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:7px solid var(--ac)}
+/* I cursori non ricevono il tocco diretto: li muove il codice, solo se trascini in orizzontale */
+.f{touch-action:pan-y}.f input[type=range]{pointer-events:none}
+.f.on input[type=range]::-webkit-slider-thumb{transform:scale(1.18)}
 .sel{display:block;padding:8px 0}
 .sel span{display:block;margin-bottom:7px}
 select{appearance:none;-webkit-appearance:none;width:100%;height:52px;padding:0 44px 0 16px;border:1px solid var(--ln);border-radius:15px;font-weight:600;background:var(--s2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2362dcff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/20px}
@@ -122,7 +125,7 @@ select{appearance:none;-webkit-appearance:none;width:100%;height:52px;padding:0 
 #custom{width:100%;height:50px;padding:5px;border:1px solid var(--ln);border-radius:15px;background:var(--s2);cursor:pointer}
 #custom::-webkit-color-swatch{border:0;border-radius:10px}#custom::-webkit-color-swatch-wrapper{padding:0}
 
-/* Opzioni sfondo */
+/* Opzioni timer */
 .crop{position:relative}
 #prev{position:relative;height:122px;overflow:hidden;border-radius:18px;background:#000;box-shadow:inset 0 0 0 1px var(--ln)}
 .exp{position:absolute;right:10px;bottom:10px;min-height:44px;background:#0a0c11d9;border-color:#ffffff2e;z-index:1}
@@ -208,7 +211,7 @@ canvas.shot{position:absolute;display:block}
 .ck.words b{font:600 36px/1.22 Sora,sans-serif;letter-spacing:-1px;text-align:left}
 .cal1{padding:16px 0 18px;text-align:center}.cal1 em{display:block;font-style:normal;font-weight:600;color:#ff4d5e;font-size:17px;text-transform:capitalize}.color .cal1 em,.none .cal1 em{color:inherit}.cal1 b{display:block;font-size:72px;font-weight:300;line-height:1.05}.cal1 span{font-size:16px;text-transform:capitalize}
 .cal2{padding:18px 18px 16px}.cal2 b{display:block;text-transform:capitalize;font-size:18px;margin-bottom:10px}.cal2 div{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:14px;row-gap:3px}.cal2 i{font-style:normal;line-height:28px;height:28px}.cal2 i.n{background:#ff4d5e;color:#fff;border-radius:50%;width:28px;margin:auto;font-weight:600}.cal2 i.g{opacity:.55;font-size:12px}
-.met{display:flex;align-items:center;gap:14px;padding:16px 20px}.met>div{flex:1}.met b{display:block;font-size:19px}.met strong{font-weight:300;font-size:50px;line-height:1}
+.met{display:flex;align-items:center;gap:14px;padding:16px 20px}.met>div{flex:1;overflow:hidden}.met>div>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.met b{display:block;font-size:19px}.met strong{font-weight:300;font-size:50px;line-height:1}
 .hrs{display:flex;justify-content:space-between;padding:0 20px 18px;text-align:center;font-size:14px}.hrs svg{margin:6px auto}
 .mus{display:flex;align-items:center;gap:15px;padding:14px}.cov{flex:none;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 35%,#101318));color:#fff}
 .mus>div:last-child,.mus2>div:last-child{flex:1}.mus b,.mus2 b{display:block;font-size:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mus .d,.mus2 .d{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -216,7 +219,7 @@ canvas.shot{position:absolute;display:block}
 .prg{height:4px;border-radius:2px;background:color-mix(in srgb,currentColor 24%,transparent);margin-top:11px;overflow:hidden}.prg i{display:block;height:100%;background:currentColor;border-radius:2px}
 .tms{display:flex;justify-content:space-between;font-size:12px;margin-top:5px;font-variant-numeric:tabular-nums}
 .mus2{padding:16px}.mus2 .cov{width:100%;aspect-ratio:1;margin-bottom:13px}
-.srch{display:flex;align-items:center;gap:13px;padding:0 18px;height:56px;font-size:17px}.srch span{flex:1}.w.srf.pill{border-radius:29px}
+.srch{display:flex;align-items:center;gap:13px;padding:0 18px;height:56px;font-size:17px}.srch span{flex:1}.w.srf.pill{border-radius:999px}
 .ring{position:relative;display:grid;place-items:center;padding:16px}.ring div{position:absolute;text-align:center}.ring b{display:block;font-size:30px;font-weight:600;line-height:1.1}.ring span{font-size:13px}
 .brow{display:flex;align-items:center;gap:14px;padding:16px 18px}.brow>div{flex:1}.brow .prg{height:9px;border-radius:5px;margin-top:8px}.brow .prg i{background:#3ecf73;border-radius:5px}
 .note{padding:18px 18px 22px;font-size:18px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;min-height:150px}
@@ -224,17 +227,32 @@ canvas.shot{position:absolute;display:block}
 .apps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 0;text-align:center;font-size:13px}.apps div{display:grid;justify-items:center;gap:7px}.apps i{display:grid;place-items:center;width:60px;height:60px;border-radius:19px;color:#fff}.apps.mono i{background:#ffffffe6!important;color:#23272f}
 .txt{font:600 30px/1.25 Sora,sans-serif;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere}
 
+/* Larghezza e altezza libere */
+.w>.in{position:absolute}.w>.in.mid{left:50%;top:50%}.w>.in.flow{left:0;top:0;transform-origin:0 0;display:grid;align-content:center}
+.w>.in.flow>.note{align-self:start;min-height:0}.w>.in.flow:has(>.note){align-content:start}.w>.in.flow>.apps{height:100%;align-content:space-evenly}
+#meas{position:fixed;left:-9999px;top:0;visibility:hidden}
+
 /* Editor dei widget */
+#scene{position:absolute;inset:0;transform-origin:50% 0}
+#trick.edit{background:var(--bg)}
+#trick.edit #scene{border-radius:30px;overflow:hidden;box-shadow:0 0 0 2px #06080c,0 0 0 4px #4a566c;transition:transform .28s cubic-bezier(.2,.8,.3,1)}
 #trick.edit .wl{pointer-events:auto}#trick.edit .w{touch-action:none;cursor:grab}
-.w.sel{outline:2px dashed var(--ac);outline-offset:7px}
+#hs{position:absolute;z-index:2;pointer-events:none;border:2px solid var(--ac);border-radius:10px;box-shadow:0 0 0 1px #0007,inset 0 0 0 1px #0004}
+#hs i{position:absolute;width:44px;height:44px;margin:-22px;display:grid;place-items:center;pointer-events:auto;touch-action:none}
+#hs i::after{content:"";width:9px;height:32px;border-radius:5px;background:var(--ac);box-shadow:0 0 0 2px #0a0c11,0 2px 8px #000a}
+#hs [data-m=y]::after{width:32px;height:9px}#hs [data-m=s]::after{width:20px;height:20px;border-radius:50%}
 #guide{position:absolute;left:50%;top:0;bottom:0;border-left:1px solid var(--ac);z-index:1}
-.edp{position:absolute;inset:auto 12px calc(16px + env(safe-area-inset-bottom));z-index:3;max-width:480px;margin:auto;padding:10px;border-radius:24px;background:#0a0c11f2;border:1px solid #ffffff24;touch-action:pan-y;transition:opacity .15s}
-.edp.up{inset:calc(12px + env(safe-area-inset-top)) 12px auto}
-.drag .edp{opacity:0;pointer-events:none}
+.dock{position:absolute;inset:auto 0 0;z-index:3;max-width:560px;margin:auto;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--s1);border-top:1px solid var(--ln);border-radius:24px 24px 0 0;box-shadow:0 -14px 40px #0008;touch-action:pan-y;transition:opacity .15s,transform .2s}
+.drag .dock{opacity:0;pointer-events:none}
 #edBar{display:grid;grid-template-columns:1fr 110px;gap:8px}
-#edPan .hd{height:46px;padding-left:8px;gap:6px}#edPan .hd strong{flex:1;font-weight:600}
+#edPan .hd{height:44px;gap:7px}#edPan .hd strong{flex:1;font-weight:600;font-size:17px}
+#edTabs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr;margin-top:10px;padding:4px;border-radius:15px;background:var(--bg)}#edTabs span{height:40px;border-radius:11px}
+#edF{height:196px;overflow:auto;margin-top:8px;touch-action:pan-y;overscroll-behavior:contain}
+.f.f1{grid-template-columns:92px 1fr 56px;align-items:center;padding:2px 0}.f.f1 input[type=range]{grid-column:auto}.f.f1 output{text-align:right}
+#edF .btn{width:100%;margin-top:8px;min-height:46px}
+#edF [data-p=look]{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}#edF [data-p=look] .wide{grid-column:1/-1}
+#edF .sel{padding:5px 0}#edF .sel span{font-size:14px;color:var(--mut);margin-bottom:5px}
 .ib{width:46px;height:44px;flex:none;display:grid;place-items:center;border:1px solid var(--ln);border-radius:14px;background:var(--s2)}.ib svg{width:21px;height:21px}.ib.ok{background:var(--ac);color:var(--on);border-color:var(--ac)}.ib.del{color:#ff7a8a}
-#edF{max-height:min(36vh,330px);overflow:auto;padding:2px 8px;touch-action:pan-y;overscroll-behavior:contain}
 .inp{width:100%;min-height:50px;padding:11px 15px;border:1px solid var(--ln);border-radius:15px;background:var(--s2);resize:none}
 input.inp[type=color]{padding:5px;height:52px}input[type=color]::-webkit-color-swatch{border:0;border-radius:10px}input[type=color]::-webkit-color-swatch-wrapper{padding:0}
 #edSheet{position:absolute;inset:0;z-index:4;overflow:auto;background:var(--bg);padding:calc(8px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));touch-action:pan-y;overscroll-behavior:contain}
@@ -255,7 +273,7 @@ input.inp[type=color]{padding:5px;height:52px}input[type=color]::-webkit-color-s
   </div>
   <div class="tiles">
     <button class="tile" type="button" data-go="sfondo"><span class="vis" id="tBg"></span><span class="lab"><strong>Inserisci sfondo</strong><span id="sBg"></span></span></button>
-    <button class="tile" type="button" data-go="barra"><span class="vis" id="tBar"></span><span class="lab"><strong>Opzioni sfondo</strong><span id="sBar"></span></span></button>
+    <button class="tile" type="button" data-go="barra"><span class="vis" id="tBar"></span><span class="lab"><strong>Opzioni timer</strong><span id="sBar"></span></span></button>
     <button class="tile" type="button" data-go="carta"><span class="vis" id="tCard"></span><span class="lab"><strong>Opzioni carta</strong><span id="sCard"></span></span></button>
     <button class="tile" type="button" data-go="attiva"><span class="vis" id="tAct"></span><span class="lab"><strong>Attivazione</strong><span id="sAct"></span></span></button>
   </div>
@@ -293,7 +311,7 @@ input.inp[type=color]{padding:5px;height:52px}input[type=color]::-webkit-color-s
 </main>
 
 <main id="barra" class="page" hidden>
-  <div class="bar0"><div class="hd"><button class="back" type="button" aria-label="Indietro"><svg class="l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Opzioni sfondo</h1></div>
+  <div class="bar0"><div class="hd"><button class="back" type="button" aria-label="Indietro"><svg class="l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Opzioni timer</h1></div>
     <div class="crop"><div id="prev"></div><button class="btn exp" id="full" type="button"><svg class="l" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>Ingrandisci</button></div>
   </div>
   <div class="box"><h2>Posizione e dimensioni</h2>
@@ -335,6 +353,7 @@ input.inp[type=color]{padding:5px;height:52px}input[type=color]::-webkit-color-s
   </div>
   <div class="box"><h2>Uscita</h2>
     <label class="sel"><span class="vh">Effetto di uscita</span><select id="fxOut"></select></label>
+    <p class="mut" id="dragNote">In Attivazione hai scelto "Trascinala via": durante il trucco la carta segue il dito e questo effetto non si usa.</p>
     <div class="f"><label for="durOut">Durata</label><output></output><input type="range" id="durOut" min="0.1" max="2.5" step="0.05" data-u=" s"></div>
   </div>
 </main>
@@ -349,13 +368,16 @@ input.inp[type=color]{padding:5px;height:52px}input[type=color]::-webkit-color-s
   <div class="modes" id="modes" role="radiogroup" aria-label="Come appare la carta"></div>
   <div class="box" id="whenRow"><h2>Quando contano i secondi</h2>
     <div class="seg" role="radiogroup" aria-label="Quando contano i secondi">
-      <label><input type="radio" name="when" value="down"><span id="wDown"></span></label>
-      <label><input type="radio" name="when" value="up"><span id="wUp"></span></label>
+      <label><input type="radio" name="when" value="down"><span>Appoggio il dito</span></label>
+      <label><input type="radio" name="when" value="up"><span>Alzo il dito</span></label>
     </div>
     <p class="mut" id="wText"></p>
   </div>
   <div id="offBox" hidden><div class="modes" id="offs" role="radiogroup" aria-label="Come va via la carta"></div>
     <div class="box" id="secRow"><div class="f" style="padding:0"><label for="offSec">Resta visibile per</label><output></output><input type="range" id="offSec" min="1" max="20" step="0.5" data-u=" s"></div></div>
+    <div class="box" id="holdBox"><label class="tog" for="hold"><span>Protezione dalle uscite accidentali</span><input type="checkbox" id="hold"><i></i></label>
+      <p class="mut">Appena la carta appare, i gesti non possono mandarla via per qualche secondo.</p>
+      <div class="f" id="holdRow" style="margin-top:8px"><label for="holdSec">Durata della protezione</label><output></output><input type="range" id="holdSec" min="0.5" max="15" step="0.5" data-u=" s"></div></div>
     <div class="box"><label class="tog" for="cool"><span>Pausa prima della prossima carta</span><input type="checkbox" id="cool"><i></i></label>
       <p class="mut">Dopo che la carta è andata via, i gesti non ne fanno apparire un'altra.</p>
       <div class="f" id="coolRow" style="margin-top:8px"><label for="coolSec">Durata della pausa</label><output></output><input type="range" id="coolSec" min="1" max="60" step="1" data-u=" s"></div></div></div>
@@ -365,7 +387,7 @@ input.inp[type=color]{padding:5px;height:52px}input[type=color]::-webkit-color-s
   <div class="bar0"><div class="hd"><button class="back" type="button" aria-label="Indietro"><svg class="l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Istruzioni</h1></div></div>
   <div class="box" style="margin-top:6px"><h2>In breve</h2><ol class="how">
     <li>In Inserisci sfondo carica lo screenshot della tua Home, oppure scegli un colore. Se vuoi, ritoccalo e aggiungi i widget.</li>
-    <li>In Opzioni sfondo regola la barra finta finché è uguale a quella vera.</li>
+    <li>In Opzioni timer regola la barra finta finché è uguale a quella vera.</li>
     <li>Premi Avvia trucco: il telefono sembra fermo.</li>
     <li>Quando i secondi segnano il valore che vuoi, fai il gesto nel quadrante del seme.</li></ol></div>
   <div class="box"><h2>Per farla apparire</h2><p id="howMode"></p></div>
@@ -381,20 +403,30 @@ input.inp[type=color]{padding:5px;height:52px}input[type=color]::-webkit-color-s
 <div id="foot" hidden><button id="start" type="button"><svg viewBox="0 0 24 24"><path d="M7 4.200v15.600a1 1 0 0 0 1.500.860l12.600-7.800a1 1 0 0 0 0-1.720L8.500 3.340A1 1 0 0 0 7 4.200z"/></svg>Avvia trucco</button><p id="ver"></p></div>
 
 <div id="trick" hidden>
+  <div id="scene"><div id="hs" hidden><i data-m="x"></i><i data-m="y"></i><i data-m="s"></i></div><i id="guide" hidden></i></div>
   <div class="q" id="quad" hidden><span class="r">♥&#xFE0E;</span><span class="r">♦&#xFE0E;</span><span>♣&#xFE0E;</span><span>♠&#xFE0E;</span></div>
   <img class="card" alt="">
   <div id="tp" hidden><div><strong id="tpT"></strong><span class="clk"></span></div><p id="tpS" aria-live="polite"></p><button class="btn pri" id="tpClose" type="button">Chiudi</button></div>
-  <div id="ed" hidden><i id="guide" hidden></i>
-    <div class="edp" id="edBar"><button class="btn try" id="edAdd" type="button" style="margin:0"><svg class="l" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Aggiungi widget</button><button class="btn pri" id="edDone" type="button">Fine</button></div>
-    <div class="edp" id="edPan" hidden>
+  <div id="ed" hidden>
+    <div class="dock" id="edBar"><button class="btn try" id="edAdd" type="button" style="margin:0"><svg class="l" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Aggiungi widget</button><button class="btn pri" id="edDone" type="button">Fine</button></div>
+    <div class="dock" id="edPan" hidden>
       <div class="hd"><strong id="edN"></strong><button class="ib" id="edDup" type="button" aria-label="Duplica"><svg class="l" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.500"/><path d="M16 8V6.500A2.500 2.500 0 0 0 13.500 4h-7A2.500 2.500 0 0 0 4 6.500v7A2.500 2.500 0 0 0 6.500 16H8"/></svg></button><button class="ib del" id="edDel" type="button" aria-label="Elimina"><svg class="l" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.500 7l1 13h9l1-13M10 11v5M14 11v5"/></svg></button><button class="ib ok" id="edOk" type="button" aria-label="Conferma"><svg class="l" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></button></div>
-      <div class="f" style="padding:6px 8px 0"><label for="edS">Dimensione</label><output></output><input type="range" id="edS" min="30" max="250" step="1"></div>
-      <div id="edF"></div>
+      <div class="seg" id="edTabs" role="radiogroup" aria-label="Cosa modificare"></div>
+      <div id="edF">
+        <div data-p="dim">
+          <div class="f f1"><label for="edS">Tutto</label><input type="range" id="edS" min="30" max="250" step="1"><output></output></div>
+          <div class="f f1"><label for="edW">Larghezza</label><input type="range" id="edW" min="40" max="220" step="1"><output></output></div>
+          <div class="f f1"><label for="edH">Altezza</label><input type="range" id="edH" min="40" max="300" step="1"><output></output></div>
+          <button class="btn" id="edRst" type="button">Proporzioni originali</button>
+        </div>
+        <div data-p="look"></div><div data-p="txt"></div>
+      </div>
     </div>
     <div id="edSheet" hidden><div class="hd" style="max-width:560px;margin:auto"><button class="back" id="edX" type="button" aria-label="Chiudi" style="order:0"><svg class="l" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h1>Aggiungi widget</h1></div><div id="edGrid"></div></div>
   </div>
   <div id="pv" hidden><button class="btn" id="pvOrig" type="button">Originale</button><button class="btn" id="pvIn" type="button">Entra</button><button class="btn" id="pvOut" type="button">Esci</button><button class="btn pri" id="pvClose" type="button">Chiudi</button></div>
 </div>
+<div id="meas" class="wl" aria-hidden="true"></div>
 <button id="toast" type="button" role="alert" hidden></button>
 
 <script src="version.js"></script>
@@ -416,7 +448,7 @@ function spareCard(rank,suit){
 /* ---------- Memoria locale ----------
    Le chiavi 'tredici' (vecchio nome) restano: così non si perdono i dati già salvati.
    Lo screenshot si salva come byte: su Android un File preso dalla galleria può diventare illeggibile dopo la chiusura. */
-const DEF={barH:4,size:14,padL:20,padR:18,dy:0,pos:'l',col:'auto',bstyle:'v',bat:76,cardW:86,cardY:0,fxIn:'sinistra',fxOut:'swipe',durIn:.5,durOut:.35,mode:'swipe',off:'swipe2',offSec:4,zoom:100,offX:0,offY:0,lum:100,opac:100,blur:0,back:'#000000',widgets:[],when:{swipe:'down',release:'up',pinchOut:'down',pinchIn:'down'},cool:true,coolSec:5,bgMode:'',color:'#000000',shotW:0,shotH:0,
+const DEF={barH:4,size:14,padL:20,padR:18,dy:0,pos:'l',col:'auto',bstyle:'v',bat:76,cardW:86,cardY:0,fxIn:'sinistra',fxOut:'swipe',durIn:.5,durOut:.35,mode:'swipe',off:'swipe2',offSec:4,zoom:100,offX:0,offY:0,lum:100,opac:100,blur:0,back:'#000000',widgets:[],when:{swipe:'down',release:'up'},hold:true,holdSec:2,cool:true,coolSec:5,bgMode:'',color:'#000000',shotW:0,shotH:0,
   wifi:true,signal:true,net:false,pct:true,real:true,bt:false,mute:false,alarm:false};
 let S={...DEF};
 const db=()=>new Promise((ok,no)=>{const r=indexedDB.open('tredici',1);
@@ -571,11 +603,11 @@ const FX={
     return[f(-.2,10,70,120,.7),f(.16,55,20,240,.8),f(-.09,30,45,80,.6),f(.12,-20,60,200),f(-.05,40,-20,320),f(.03,-20,-20,60),f(-.02,20,30,180,.8),{...f(0,-20,-20,0)}]}
 };
 const IN={subito:'Appare subito',dissolvi:'Dissolvenza',sinistra:'Scivola da sinistra',destra:'Scivola da destra',alto:'Scende dall\'alto',basso:'Sale dal basso',rimbalzo:'Cade e rimbalza',lancio:'Lanciata sul tavolo',zoom:'Cresce dal centro',elastico:'Cresce con elastico',vicino:'Arriva da vicino',gira:'Si gira',ribalta:'Si ribalta',capriola:'Capriola',spirale:'Ruota a spirale',sfoca:'Da sfocata a nitida',scorri:'Si disegna dall\'alto',tendina:'Si apre a tendina',glitch:'Glitch digitale',caso:'A sorpresa, ogni volta diversa'};
-const OUT={subito:'Sparisce subito',dissolvi:'Dissolvenza',swipe:'Segue il tuo swipe',sinistra:'Esce a sinistra',destra:'Esce a destra',alto:'Esce in alto',basso:'Esce in basso',cade:'Cade giù',lancio:'Viene lanciata via',zoom:'Rimpicciolisce',vicino:'Ti viene addosso',gira:'Si gira e sparisce',ribalta:'Si ribalta e sparisce',capriola:'Capriola',spirale:'Ruota a spirale',sfoca:'Si sfoca',scorri:'Si cancella dal basso',tendina:'Si chiude a tendina',glitch:'Glitch digitale',caso:'A sorpresa, ogni volta diversa'};
+const OUT={subito:'Sparisce subito',dissolvi:'Dissolvenza',swipe:'Vola via nel verso dello swipe',sinistra:'Esce a sinistra',destra:'Esce a destra',alto:'Esce in alto',basso:'Esce in basso',cade:'Cade giù',lancio:'Viene lanciata via',zoom:'Rimpicciolisce',vicino:'Ti viene addosso',gira:'Si gira e sparisce',ribalta:'Si ribalta e sparisce',capriola:'Capriola',spirale:'Ruota a spirale',sfoca:'Si sfoca',scorri:'Si cancella dal basso',tendina:'Si chiude a tendina',glitch:'Glitch digitale',caso:'A sorpresa, ogni volta diversa'};
 const pickFx=(k,L)=>k==='caso'?(a=>a[Math.random()*a.length|0])(Object.keys(L).filter(x=>x!=='caso'&&x!=='subito')):L[k]?k:'dissolvi';
 
 /* ---------- Palco: un riquadro in cui la carta entra ed esce ---------- */
-const stage=el=>({el,card:el.querySelector('.card'),W:1,H:1,up:false,swipes:0,free:0});
+const stage=el=>({el,card:el.querySelector('.card'),W:1,H:1,up:false,swipes:0,free:0,lock:0});
 const trick=$('trick'),main=stage(trick);
 let mini=null;
 function sizeCard(st,W,H){
@@ -606,30 +638,35 @@ function hideCard(st,dx=0,dy=0,now=false){
   a.finished.then(()=>{if(!st.up){c.style.visibility='hidden';a.cancel()}},()=>{});
 }
 
+// Carta trascinata: spostamento in pixel rispetto al centro.
+const dragT=(st,dx,dy)=>T(st,{x:dx/st.W,y:dy/st.H,r:dx/st.W*11});
+function backCard(st,dx,dy){st.card.style.transform=T(st);st.card.animate([{transform:dragT(st,dx,dy)},{transform:T(st)}],{duration:380,easing:'cubic-bezier(.2,1.35,.4,1)'})}
+function flyCard(st,dx,dy,ux,uy){
+  st.up=false;st.swipes=0;clearTimeout(st.timer);const c=st.card,far=Math.hypot(st.W,st.H)*1.05;
+  c.style.transform=T(st);
+  const a=c.animate([{transform:dragT(st,dx,dy)},{transform:dragT(st,dx+ux*far,dy+uy*far)}],{duration:Math.max(180,S.durOut*1000),easing:'cubic-bezier(.3,.3,.7,1)',fill:'forwards'});
+  a.finished.then(()=>{if(!st.up){c.style.visibility='hidden';a.cancel()}},()=>{});
+}
+
 /* ---------- Gesti ---------- */
 const MODES={
   swipe:['Swipe verso destra','Appoggia il dito nel quadrante e scorri verso destra.','Appoggia il dito nel quadrante del seme e scorri verso destra.'],
   touch:['Appena tocchi','La carta appare nell\'istante in cui il dito tocca lo schermo.','Tocca il quadrante del seme: la carta appare subito.'],
-  release:['Appena rilasci','Tieni premuto quanto vuoi, la carta appare quando alzi il dito.','Tieni il dito sul quadrante del seme e alzalo al momento giusto.'],
-  pinchOut:['Pinch verso l\'esterno','Appoggia due dita vicine e allargale.','Appoggia due dita vicine nel quadrante del seme e allargale. Per il seme conta il punto a metà tra le due dita.'],
-  pinchIn:['Pinch verso l\'interno','Appoggia due dita larghe e avvicinale.','Appoggia due dita larghe e avvicinale. Per il seme conta il punto a metà tra le due dita.']
+  release:['Appena rilasci','Tieni premuto quanto vuoi, la carta appare quando alzi il dito.','Tieni il dito sul quadrante del seme e alzalo al momento giusto.']
 };
 // Momento in cui si legge il valore dai secondi: 'down' quando appoggi, 'up' quando alzi. Ogni gesto ricorda la sua scelta.
-const isPinch=()=>S.mode.startsWith('pinch'),whenUp=()=>S.mode!=='touch'&&S.when[S.mode]==='up';
-const whenText=()=>S.mode==='touch'?'Contano i secondi nel momento del tocco.':isPinch()
-  ?(whenUp()?'Contano i secondi quando alzi le dita: la carta appare in quel momento.':'Contano i secondi quando appoggi il primo dito.')
-  :(whenUp()?'Contano i secondi quando alzi il dito: la carta appare in quel momento.':'Contano i secondi quando appoggi il dito.');
+const whenUp=()=>S.mode!=='touch'&&S.when[S.mode]==='up';
+const whenText=()=>S.mode==='touch'?'Contano i secondi nel momento del tocco.':whenUp()?'Contano i secondi quando alzi il dito: la carta appare in quel momento.':'Contano i secondi quando appoggi il dito.';
 const sec=n=>n===1?'1 secondo':String(n).replace('.',',')+' secondi';
 const howOn=()=>MODES[S.mode][2]+' '+whenText();
 // Come va via la carta. Conta sempre un gesto nuovo, mai la fine di quello che l'ha fatta apparire.
 const OFFS={
   swipe2:['Doppio swipe','Due swipe in qualsiasi direzione.','Fai due swipe in qualsiasi direzione.'],
   swipe1:['Uno swipe','Basta uno swipe in qualsiasi direzione.','Fai uno swipe in qualsiasi direzione.'],
+  drag:['Trascinala via','La carta segue il dito. Portala verso il bordo e se ne va, altrimenti torna al centro.','Trascinala con il dito e portala fuori dallo schermo.'],
   touch:['Appena tocchi','Va via nell\'istante in cui tocchi lo schermo.','Tocca lo schermo.'],
   release:['Appena rilasci','Tocca, tieni premuto quanto vuoi e alza il dito.','Tocca lo schermo e alza il dito al momento giusto.'],
   tap2:['Doppio tocco','Due tocchi rapidi in qualsiasi punto.','Fai due tocchi rapidi.'],
-  pinchIn:['Pinch verso l\'interno','Avvicina due dita, come per chiuderla.','Appoggia due dita larghe e avvicinale.'],
-  pinchOut:['Pinch verso l\'esterno','Allarga due dita.','Appoggia due dita vicine e allargale.'],
   timer:['Da sola','Va via dopo i secondi che scegli tu.','Aspetta: va via da sola.']
 };
 const finger='<circle cx="CX" cy="CY" r="5.500" fill="currentColor" stroke="none"/>',F=(x,y)=>finger.replace('CX',x).replace('CY',y);
@@ -637,67 +674,78 @@ const MI={
   swipe:F(9,28)+'<path d="M16.500 28H42M33.500 19.500 42 28l-8.500 8.500"/><path d="M9 17.500a10.500 10.500 0 0 1 9 5.200" opacity=".4"/>',
   touch:F(24,24)+'<circle cx="24" cy="24" r="11"/><circle cx="24" cy="24" r="17" opacity=".4"/>',
   release:F(24,34)+'<path d="M24 24V8M17.500 14.500 24 8l6.500 6.500"/><path d="M12.500 34a11.500 8 0 0 0 23 0" opacity=".4"/>',
-  pinchOut:F(18,30)+F(30,18)+'<path d="M12.500 35.500 7 41M7 33.500V41h7.500M35.500 12.500 41 7M33.500 7H41v7.500"/>',
-  pinchIn:F(9,39)+F(39,9)+'<path d="M15 33l6-6M13.800 27H21v7.200M33 15l-6 6M34.200 21H27v-7.200"/>'
 };
 Object.assign(MI,{
   swipe1:MI.swipe,
   swipe2:F(9,15)+'<path d="M16.500 15H41M34 8l7 7-7 7"/>'+F(9,34)+'<path d="M16.500 34H41M34 27l7 7-7 7"/>',
+  drag:'<rect x="9" y="13" width="17" height="24" rx="3" transform="rotate(-10 17 25)"/>'+F(21,28)+'<path d="M30 27h11M35.500 21l6 6-6 6"/>',
   tap2:F(15,24)+F(33,24)+'<circle cx="15" cy="24" r="10.500" opacity=".5"/><circle cx="33" cy="24" r="10.500"/>',
   timer:'<circle cx="24" cy="26" r="15"/><path d="M24 17v9l6 4M19 5h10"/>'
 });
 const modeIcon=m=>`<svg class="l" viewBox="0 0 48 48" aria-hidden="true">${MI[m]}</svg>`;
 function gestures(st,{on,fired=()=>{},gone=()=>{},tap=()=>{},any=()=>{}}){
-  const el=st.el,pts=new Map();let g=null,last=0;
+  const el=st.el,pts=new Set();let g=null,last=0;
   const at=e=>{const r=el.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
-  const two=()=>{const[a,b]=[...pts.values()];return{d:Math.hypot(a.x-b.x,a.y-b.y),x:(a.x+b.x)/2,y:(a.y+b.y)/2}};
+  const now=()=>performance.now();
   const fire=(rank,x,y)=>{
-    const wait=st.free-performance.now();if(wait>0)return;
+    if(now()<st.free)return;                                   // pausa dopo l'uscita precedente
     const l=x<el.clientWidth/2,t=y<el.clientHeight/2,s=t?(l?'H':'D'):(l?'C':'S');showCard(st,rank,s);fired(rank,s);last=0;
+    st.lock=S.hold&&S.off!=='timer'?now()+S.holdSec*1000:0;    // protezione dalle uscite accidentali
     clearTimeout(st.timer);if(S.off==='timer')st.timer=setTimeout(()=>{if(st.up)away()},(S.durIn+S.offSec)*1000)};
-  const away=(dx,dy)=>{hideCard(st,dx,dy);st.free=S.cool?performance.now()+S.coolSec*1000:0;gone()};
-  const pinched=m=>{const d=two().d,d0=g.p.d;return m==='pinchOut'?d-d0>32&&d>d0*1.2:m==='pinchIn'&&d0-d>32&&d<d0*.82};
+  const away=(dx,dy,fly)=>{fly?flyCard(st,dx,dy,...fly):hideCard(st,dx,dy);st.free=S.cool?now()+S.coolSec*1000:0;gone()};
+  const speed=()=>{const a=g.tr[0],b=g.tr[g.tr.length-1],t=b.t-a.t;return t>0&&now()-b.t<90?{x:(b.x-a.x)/t,y:(b.y-a.y)/t}:{x:0,y:0}};
   el.addEventListener('pointerdown',e=>{
     if(!on()||e.target.closest('button'))return;
     const p=at(e);try{el.setPointerCapture(e.pointerId)}catch{}
-    if(!pts.size)g={rank:shown,x:p.x,y:p.y,multi:false,done:false};
-    pts.set(e.pointerId,p);
-    if(pts.size===2){g.multi=true;g.p=two()}
-    if(pts.size!==1)return;
-    if(st.up){if(S.off==='touch'){g.done=true;away()}}
+    pts.add(e.pointerId);
+    if(pts.size>1){if(g.drag){g.drag=false;backCard(st,g.dx,g.dy)}g.done=g.multi=true;return}   // più dita: gesto ignorato
+    g={rank:shown,x:p.x,y:p.y,multi:false,done:false,drag:false,dx:0,dy:0,tr:[]};
+    if(st.up){
+      if(now()<st.lock)g.done=true;                            // iniziato troppo presto: non vale
+      else if(S.off==='touch'){g.done=true;away()}
+    }
     else if(S.mode==='touch'){g.done=true;fire(g.rank,p.x,p.y)}
   });
   el.addEventListener('pointermove',e=>{
-    if(!pts.has(e.pointerId))return;pts.set(e.pointerId,at(e));
-    if(pts.size!==2||g.done)return;
-    if(st.up){if(pinched(S.off)){g.done=true;away()}}
-    else if(pinched(S.mode)){if(whenUp())g.armed=true;else{g.done=true;fire(g.rank,g.p.x,g.p.y)}}
+    if(!g||!pts.has(e.pointerId)||g.done||!st.up||S.off!=='drag')return;
+    const p=at(e);g.dx=p.x-g.x;g.dy=p.y-g.y;
+    if(!g.drag){if(Math.hypot(g.dx,g.dy)<8)return;g.drag=true;stopAnim(st)}
+    st.card.style.transform=dragT(st,g.dx,g.dy);
+    g.tr.push({x:p.x,y:p.y,t:now()});while(g.tr.length>2&&now()-g.tr[0].t>90)g.tr.shift();
   });
   el.addEventListener('pointerup',e=>{
-    if(!pts.delete(e.pointerId))return;
-    if(g?.armed&&!g.done){g.done=true;if(!st.up)fire(shown,g.p.x,g.p.y)}   // pinch letto quando si alza il primo dito
-    if(pts.size)return;
-    const s=g,p=at(e);g=null;any();if(s.multi)return tap(false);
+    if(!pts.delete(e.pointerId)||pts.size)return;
+    const s=g,p=at(e);any();if(s.multi){g=null;return tap(false)}
     const dx=p.x-s.x,dy=p.y-s.y,d=Math.hypot(dx,dy),isTap=d<14;
-    if(!s.done){
+    if(s.drag){
+      const v=speed(),m=Math.hypot(v.x,v.y),toss=m>.55&&d>30&&v.x*dx+v.y*dy>0;   // lancio veloce verso l'esterno
+      if(toss)away(dx,dy,[v.x/m,v.y/m]);
+      else if(Math.abs(dx)>st.W*.36||Math.abs(dy)>st.H*.27)away(dx,dy,[dx/d,dy/d]);
+      else backCard(st,dx,dy);
+    }
+    else if(!s.done){
       if(st.up){
-        const now=performance.now();
         if(S.off==='release')away(isTap?0:dx,isTap?0:dy);
         else if(d>=36&&(S.off==='swipe1'||S.off==='swipe2'&&++st.swipes>=2))away(dx,dy);
-        else if(S.off==='tap2'&&isTap){if(now-last<420)away();else last=now}
+        else if(S.off==='tap2'&&isTap){if(now()-last<420)away();else last=now()}
       }
       else if(S.mode==='release')whenUp()?fire(shown,p.x,p.y):fire(s.rank,s.x,s.y);
       else if(S.mode==='swipe'&&d>=36&&dx>Math.abs(dy))fire(whenUp()?shown:s.rank,s.x,s.y);
     }
-    tap(isTap);
+    g=null;tap(isTap);
   });
-  el.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);if(!pts.size)g=null});
+  el.addEventListener('pointercancel',e=>{if(!pts.delete(e.pointerId)||pts.size)return;if(g?.drag&&st.up)backCard(st,g.dx,g.dy);g=null});
   for(const t of['contextmenu','dragstart','selectstart'])el.addEventListener(t,e=>e.preventDefault());
 }
 let taps=0,lastTap=0;
 const testing=()=>view==='test';
 gestures(main,{on:()=>view==='trick'||testing(),
-  fired(r,s){if(testing())say(`${NAMES[r-1]} di ${SUITS[s]}`,(S.off==='timer'?`Aspetta ${sec(S.offSec)}: va via da sola.`:'Ora mandala via. '+OFFS[S.off][2]))},
+  fired(r,s){
+    if(!testing())return;const n=`${NAMES[r-1]} di ${SUITS[s]}`,out='Ora mandala via. '+OFFS[S.off][2];
+    if(S.off==='timer')say(n,`Aspetta ${sec(S.offSec)}: va via da sola.`);
+    else if(S.hold){say(n,`Protetta per ${sec(S.holdSec)}: i gesti non la mandano via.`);sayT=setTimeout(()=>say(n,out),S.holdSec*1000)}
+    else say(n,out);
+  },
   gone(){if(testing())S.cool?countdown():say('Andata via','Puoi riprovare. '+howOn())},
   any(){goFull();try{if(!history.state)history.pushState(1,'')}catch{}},
   tap(ok){if(testing())return;const t=performance.now();taps=ok?(t-lastTap<500?taps+1:1):0;lastTap=t;if(taps>=6){taps=0;closeTrick()}}});
@@ -716,15 +764,15 @@ $('tpClose').addEventListener('click',()=>history.back());
 
 /* ---------- Disposizione ---------- */
 function layoutTrick(){
-  if(trick.hidden||view==='edit'&&document.activeElement?.matches('#edF input,#edF textarea'))return;   // tastiera aperta: non spostare nulla
+  if(trick.hidden||view==='edit'&&document.activeElement?.matches('#edF input.inp,#edF textarea'))return;   // tastiera aperta: non spostare nulla
   const W=trick.clientWidth,H=trick.clientHeight;sizeCard(main,W,H);
   if(!img)return void trick.querySelectorAll('.shot,.bar,.wl').forEach(e=>e.remove());   // prova senza sfondo
   const w=clean.width,h=clean.height;let sx=W/w,sy=H/h;
   if(S.bgMode!=='color'&&Math.abs(sx/sy-1)>.06)sx=sy=Math.max(W/w,H<W?0:Math.min(H/h,W/w*1.25)); // rapporto diverso: niente deformazione
   clean.style.cssText=`width:${w*sx}px;height:${h*sy}px;left:${(W-w*sx)/2}px;top:0`;
   trick.querySelector('.bar')?.remove();
-  if(clean.parentNode!==trick){trick.querySelector('canvas')?.remove();trick.prepend(clean)}
-  trick.querySelector('.wl')?.remove();clean.after(widgetLayer(W,H),makeBar(W,h*sy*S.barH/100));if(view==='edit'&&cur)wEl(cur)?.classList.add('sel');
+  if(clean.parentNode!==$('scene')){trick.querySelector('canvas')?.remove();$('scene').prepend(clean)}
+  trick.querySelector('.wl')?.remove();clean.after(widgetLayer(W,H),makeBar(W,h*sy*S.barH/100));if(view==='edit')focusScene();
 }
 // Telefono in miniatura con sfondo e barra finta.
 function phone(box,maxW,maxH){
@@ -765,7 +813,7 @@ function layoutBg(){
   $('bgShot').hidden=S.bgMode==='color';$('bgColor').hidden=S.bgMode!=='color';$('pick').textContent=shot?'Cambia screenshot':'Carica screenshot';
 }
 const refresh=()=>{({home:layoutHome,sfondo:layoutBg,barra:layoutPrev,carta:layoutMini,trick:layoutTrick,preview:layoutTrick,test:layoutTrick,edit:layoutTrick,
-  istruzioni(){$('howMode').textContent=howOn();$('howOff').textContent=OFFS[S.off][2]+(S.cool?` Poi passano ${sec(S.coolSec)} prima che ne possa apparire un'altra.`:'')}})[view]?.()};
+  istruzioni(){$('howMode').textContent=howOn();$('howOff').textContent=OFFS[S.off][2]+(S.hold&&S.off!=='timer'?` I gesti funzionano dopo ${sec(S.holdSec)} dall'apparizione.`:'')+(S.cool?` Poi passano ${sec(S.coolSec)} prima che ne possa apparire un'altra.`:'')}})[view]?.()};
 const ro=new ResizeObserver(()=>{if(['trick','preview','test','edit'].includes(view))layoutTrick()});ro.observe(trick);
 let lastW=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lastW){lastW=innerWidth;refresh()}});
 
@@ -775,7 +823,7 @@ const PAGES=['home','sfondo','barra','carta','attiva','istruzioni'];
 function show(v){
   const changed=v!==view;view=v;
   for(const id of PAGES)$(id).hidden=id!==v;
-  const full=v==='trick'||v==='preview'||v==='test'||v==='edit';trick.classList.toggle('edit',v==='edit');$('ed').hidden=v!=='edit';trick.hidden=!full;$('foot').hidden=v!=='home';$('pv').hidden=v!=='preview';$('tp').hidden=$('quad').hidden=v!=='test';
+  const full=v==='trick'||v==='preview'||v==='test'||v==='edit';trick.classList.toggle('edit',v==='edit');if(v!=='edit'){$('scene').style.transform='';$('hs').hidden=true}$('ed').hidden=v!=='edit';trick.hidden=!full;$('foot').hidden=v!=='home';$('pv').hidden=v!=='preview';$('tp').hidden=$('quad').hidden=v!=='test';
   if(changed&&!full)scrollTo(0,0);
   fill();refresh();onIdle();
 }
@@ -865,33 +913,33 @@ function monthHtml(){
   return`<b>${n.toLocaleDateString('it-IT',{month:'long',year:'numeric'})}</b><div>${['L','M','M','G','V','S','D'].map(x=>`<i class="g">${x}</i>`).join('')}${'<i></i>'.repeat(f)}${Array.from({length:k},(_,i)=>`<i${i+1===n.getDate()?' class="n"':''}>${i+1}</i>`).join('')}</div>`;
 }
 const WID={
-  clock:{n:'Orologio digitale',w:300,d:{st:'grande',th:'none',c:'#ffffff'},f:[['st','Formato','select',{grande:'Grande con data',bold:'Grassetto',stack:'Ore sopra i minuti',row:'Compatto con data',flip:'A palette',words:'A parole'}],THEME,COLOR],
+  clock:{n:'Orologio digitale',w:300,m:w=>w.st==='row'?'flow':'tira',d:{st:'grande',th:'none',c:'#ffffff'},f:[['st','Formato','select',{grande:'Grande con data',bold:'Grassetto',stack:'Ore sopra i minuti',row:'Compatto con data',flip:'A palette',words:'A parole'}],THEME,COLOR],
     h:w=>({grande:'<div class="ck"><b data-t="hm"></b><span data-t="date"></span></div>',bold:'<div class="ck bold"><b data-t="hm"></b></div>',stack:'<div class="ck stack"><b data-t="h"></b><b data-t="m"></b></div>',
       row:'<div class="ck row"><b data-t="hm"></b><span data-t="date2"></span></div>',flip:'<div class="ck flip"><b data-t="h"></b><b data-t="m"></b></div>',words:'<div class="ck words"><b data-t="words"></b></div>'})[w.st]},
-  ana:{n:'Orologio analogico',w:180,round:1,d:{st:'numeri',th:'light',c:'#ffffff'},f:[['st','Quadrante','select',{numeri:'Con numeri',tacche:'Con tacche',minimo:'Minimale'}],THEME,COLOR],
+  ana:{n:'Orologio analogico',w:180,m:()=>'intero',round:1,d:{st:'numeri',th:'light',c:'#ffffff'},f:[['st','Quadrante','select',{numeri:'Con numeri',tacche:'Con tacche',minimo:'Minimale'}],THEME,COLOR],
     h:w=>{let s='';for(let i=1;i<=12;i++){const a=i*Math.PI/6,q=r=>`${(90+r*Math.sin(a)).toFixed(1)}`,z=r=>`${(90-r*Math.cos(a)).toFixed(1)}`;
       if(w.st==='numeri')s+=`<text x="${q(69)}" y="${z(69)}" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="500" fill="currentColor">${i}</text>`;
       else if(w.st==='tacche'||i%3===0)s+=`<path d="M${q(78)} ${z(78)}L${q(i%3?72:66)} ${z(i%3?72:66)}" stroke="currentColor" stroke-width="${i%3?2.5:4.5}" stroke-linecap="round" opacity="${i%3?.5:1}"/>`}
       return`<svg width="180" height="180" viewBox="0 0 180 180">${s}<path data-t="hh" d="M90 98V50" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path data-t="mm" d="M90 100V28" stroke="currentColor" stroke-width="4.500" stroke-linecap="round"/><circle cx="90" cy="90" r="5.500" fill="#ff4d5e"/></svg>`}},
-  cal:{n:'Calendario',w:170,ww:w=>w.st==='mese'?270:170,d:{st:'oggi',th:'light',c:'#ffffff'},f:[['st','Formato','select',{oggi:'Giorno',mese:'Mese intero'}],THEME,COLOR],
+  cal:{n:'Calendario',w:170,m:()=>'intero',ww:w=>w.st==='mese'?270:170,d:{st:'oggi',th:'light',c:'#ffffff'},f:[['st','Formato','select',{oggi:'Giorno',mese:'Mese intero'}],THEME,COLOR],
     h:w=>w.st==='mese'?`<div class="cal2">${monthHtml()}</div>`:(n=>`<div class="cal1"><em>${n.toLocaleDateString('it-IT',{weekday:'long'})}</em><b>${n.getDate()}</b><span class="d">${n.toLocaleDateString('it-IT',{month:'long'})}</span></div>`)(new Date())},
-  meteo:{n:'Meteo',w:340,d:{st:'corto',th:'glass',c:'#3b7dd8',city:'Forlì',temp:12,sky:'nuvole'},f:[['city','Città','text'],['temp','Temperatura','number'],['sky','Cielo','select',SKYN],['st','Formato','select',{corto:'Compatto',ore:'Con le prossime ore'}],THEME,COLOR],
+  meteo:{n:'Meteo',w:340,min:270,d:{st:'corto',th:'glass',c:'#3b7dd8',city:'Forlì',temp:12,sky:'nuvole'},f:[['city','Città','text'],['temp','Temperatura','number'],['sky','Cielo','select',SKYN],['st','Formato','select',{corto:'Compatto',ore:'Con le prossime ore'}],THEME,COLOR],
     h:w=>`<div class="met">${sky(w.sky,54)}<div><b>${esc(w.city)}</b><span class="d">${SKYN[w.sky]||''}</span></div><strong>${esc(w.temp)}°</strong></div>`+(w.st==='ore'?`<div class="hrs">${[0,-1,-1,-2,-3].map((d,i)=>`<div><span class="d">${two((new Date().getHours()+i+1)%24)}</span>${sky(i%3===1&&w.sky==='nuvole'?'sole':w.sky,28)}<b>${(+w.temp||0)+d}°</b></div>`).join('')}</div>`:'')},
-  music:{n:'Lettore musicale',w:364,ww:w=>w.st==='quadro'?230:364,d:{st:'barra',th:'dark',c:'#2fbf71',title:'La mia canzone',artist:'Artista',len:'3:24'},f:[['title','Titolo','text'],['artist','Artista','text'],['len','Durata del brano','text'],['st','Formato','select',{barra:'Barra',quadro:'Quadrato con copertina'}],THEME,['c','Colore copertina','color']],
+  music:{n:'Lettore musicale',w:364,min:270,m:w=>w.st==='quadro'?'intero':'flow',ww:w=>w.st==='quadro'?230:364,d:{st:'barra',th:'dark',c:'#2fbf71',title:'La mia canzone',artist:'Artista',len:'3:24'},f:[['title','Titolo','text'],['artist','Artista','text'],['len','Durata del brano','text'],['st','Formato','select',{barra:'Barra',quadro:'Quadrato con copertina'}],THEME,['c','Colore copertina','color']],
     h:w=>{const t=`<b>${esc(w.title)}</b><div class="d">${esc(w.artist)}</div>`,p=`<div class="prg"><i data-t="prog" data-len="${esc(w.len)}" data-t0="${w.id}"></i></div>`,s=`<div class="tms d"><span data-t="pos" data-len="${esc(w.len)}" data-t0="${w.id}"></span><span>${esc(w.len)}</span></div>`;
       return w.st==='quadro'?`<div class="mus2"><div class="cov">${fl(note,70)}</div><div>${t}${p}${s}${ctl}</div></div>`:`<div class="mus"><div class="cov" style="width:104px;height:104px">${fl(note,44)}</div><div>${t}${p}${ctl}</div></div>`}},
   search:{n:'Barra di ricerca',w:372,pill:1,d:{th:'light',c:'#ffffff',text:'Cerca'},f:[['text','Testo','text'],THEME,COLOR],
     h:w=>`<div class="srch">${ic('<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/>')}<span class="d">${esc(w.text)}</span>${ic('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>')}</div>`},
-  app:{n:'Icone delle app',w:384,flat:1,d:{st:'colori',c:'#ffffff',rows:1,lab:true},f:[['rows','Righe','select',{1:'1 riga',2:'2 righe',3:'3 righe'}],['st','Stile','select',{colori:'A colori',mono:'Monocromatiche'}],['lab','Mostra i nomi','check'],['c','Colore nomi','color']],
+  app:{n:'Icone delle app',w:384,min:320,flat:1,d:{st:'colori',c:'#ffffff',rows:1,lab:true},f:[['rows','Righe','select',{1:'1 riga',2:'2 righe',3:'3 righe'}],['st','Stile','select',{colori:'A colori',mono:'Monocromatiche'}],['lab','Mostra i nomi','check'],['c','Colore nomi','color']],
     h:w=>`<div class="apps ${w.st==='mono'?'mono':''}">${APPS.slice(0,w.rows*4).map(([n,c,p])=>`<div><i style="background:${c}">${ic(p,31)}</i>${w.lab?`<span>${n}</span>`:''}</div>`).join('')}</div>`},
-  bat:{n:'Batteria',w:160,ww:w=>w.st==='barra'?250:160,d:{st:'anello',th:'dark',c:'#ffffff'},f:[['st','Formato','select',{anello:'Anello',barra:'Barra'}],THEME,COLOR],
+  bat:{n:'Batteria',w:160,m:w=>w.st==='barra'?'flow':'intero',ww:w=>w.st==='barra'?250:160,d:{st:'anello',th:'dark',c:'#ffffff'},f:[['st','Formato','select',{anello:'Anello',barra:'Barra'}],THEME,COLOR],
     h:w=>w.st==='barra'?`<div class="brow">${ic('<path d="M7 2.500h10v19H7zM11 18.500h2"/>',30)}<div><b data-t="lv"></b><div class="prg"><i data-t="lvw"></i></div></div></div>`:ring(level(),'#3ecf73','<b data-t="lv"></b>','Telefono','data-t="lvr"')},
-  steps:{n:'Passi',w:160,d:{th:'dark',c:'#ffffff',steps:6420,goal:10000},f:[['steps','Passi fatti','number'],['goal','Obiettivo','number'],THEME,COLOR],
+  steps:{n:'Passi',w:160,m:()=>'intero',d:{th:'dark',c:'#ffffff',steps:6420,goal:10000},f:[['steps','Passi fatti','number'],['goal','Obiettivo','number'],THEME,COLOR],
     h:w=>ring(Math.max(1,Math.min(100,w.steps/(w.goal||1)*100)),'#ff9f43',`<b>${(+w.steps||0).toLocaleString('it-IT')}</b>`,'passi')},
   agenda:{n:'Appuntamento',w:320,d:{th:'light',c:'#4f7cff',title:'Cena con gli amici',when:'Oggi, 20:30',place:'In centro'},f:[['title','Titolo','text'],['when','Quando','text'],['place','Dove','text'],THEME,COLOR],
     h:w=>`<div class="agd"><i></i><div><b>${esc(w.title)}</b><div class="d">${esc(w.when)}</div><div class="d">${esc(w.place)}</div></div></div>`},
   note:{n:'Nota',w:190,d:{th:'color',c:'#ffd95a',text:'Comprare il pane\nChiamare Marco'},f:[['text','Testo','area'],THEME,COLOR],h:w=>`<div class="note">${esc(w.text)}</div>`},
-  text:{n:'Testo libero',w:340,flat:1,d:{c:'#ffffff',text:'Buona giornata'},f:[['text','Testo','area'],COLOR],h:w=>`<div class="txt">${esc(w.text)}</div>`}
+  text:{n:'Testo libero',w:340,m:()=>'tira',flat:1,d:{c:'#ffffff',text:'Buona giornata'},f:[['text','Testo','area'],COLOR],h:w=>`<div class="txt">${esc(w.text)}</div>`}
 };
 const dark=c=>{const n=parseInt(c.slice(1),16);return (n>>16)*.299+(n>>8&255)*.587+(n&255)*.114<150};
 function widgetEl(w){
@@ -900,7 +948,20 @@ function widgetEl(w){
   e.style.cssText=`left:${w.x}%;top:${w.y}%;width:${t.ww?t.ww(w):t.w}px;transform:translate(-50%,-50%) scale(${w.s});--c:${w.c};--a:${th==='color'||th==='none'?'currentColor':w.c}`;
   if(th==='color')e.style.setProperty('--i',dark(w.c)?'#fff':'#17191d');
   if(t.round)e.style.borderRadius='50%';
-  e.innerHTML=t.h(w);live(e);return e;
+  const B=t.ww?t.ww(w):t.w,kx=(w.kx||100)/100,ky=(w.ky||100)/100;
+  if(kx===1&&ky===1){e.innerHTML=t.h(w);live(e);return e}
+  // Larghezza e altezza libere: 'tira' deforma le scritte, 'intero' ingrandisce senza deformare, 'flow' ridistribuisce il contenuto.
+  const m=t.m?.(w)||'flow',W=B*kx,H=tall(w,B)*ky,n=document.createElement('div');
+  e.style.width=W+'px';e.style.height=H+'px';n.innerHTML=t.h(w);
+  if(m==='flow'){const k0=Math.min(1,W/(t.min||120)),k=Math.min(k0,H/tall(w,W/k0));n.className='in flow';n.style.cssText=`width:${W/k}px;height:${H/k}px;transform:scale(${k})`}
+  else{n.className='in mid';n.style.cssText=`width:${B}px;transform:translate(-50%,-50%) scale(${m==='tira'?kx+','+ky:Math.min(kx,ky)})`}
+  if(t.round&&Math.abs(kx-ky)>.02)e.style.borderRadius='40px';
+  e.append(n);live(e);return e;
+}
+// Altezza naturale di un widget a una certa larghezza.
+function tall(w,width){
+  const d=document.createElement('div');d.className='w';d.style.width=width+'px';d.innerHTML=WID[w.type].h(w);live(d);
+  $('meas').append(d);const h=d.offsetHeight;d.remove();return h||1;
 }
 function widgetLayer(W,H){
   const l=document.createElement('div'),u=W/412;l.className='wl';l.style.transform=`scale(${u})`;l.style.height=H/u+'px';
@@ -919,22 +980,57 @@ const LIVE={h:(e,d)=>two(d.getHours()),m:(e,d)=>two(d.getMinutes()),hm:(e,d)=>tw
 function live(root){const d=new Date();for(const e of root.querySelectorAll('[data-t]')){const v=LIVE[e.dataset.t](e,d);if(v!==undefined&&e.textContent!==v)e.textContent=v}}
 
 /* ---------- Editor dei widget ---------- */
-let cur=null;
+let cur=null,tab='dim';
 const wById=id=>S.widgets.find(w=>w.id===+id),wEl=w=>trick.querySelector(`.wl [data-id="${w.id}"]`);
-function redraw(w){const o=wEl(w),n=widgetEl(w);n.classList.toggle('sel',w===cur);o?.replaceWith(n)}
-function select(w){
-  document.activeElement?.blur?.();
-  cur=w;trick.querySelectorAll('.w').forEach(e=>e.classList.toggle('sel',!!w&&+e.dataset.id===w.id));
-  $('edPan').hidden=!w;$('edBar').hidden=!!w;if(!w)return;
-  $('edN').textContent=WID[w.type].n;$('edS').value=w.s*100;sizeOut();$('edPan').classList.toggle('up',w.y>50);
-  $('edF').innerHTML=WID[w.type].f.map(([k,l,t,o])=>t==='check'?`<label class="tog" style="font-size:16px;font-weight:400"><span>${l}</span><input type="checkbox" data-k="${k}"${w[k]?' checked':''}><i></i></label>`
-    :`<label class="sel"><span>${l}</span>${t==='select'?`<select data-k="${k}">${optList(o)}</select>`:t==='area'?`<textarea class="inp" rows="3" maxlength="300" data-k="${k}"></textarea>`:`<input class="inp" type="${t}" maxlength="60" data-k="${k}">`}</label>`).join('');
-  $('edF').querySelectorAll('[data-k]').forEach(e=>{if(e.type!=='checkbox')e.value=w[e.dataset.k]});$('edF').scrollTop=0;
+function redraw(w){wEl(w)?.replaceWith(widgetEl(w));box()}
+// Cornice con le maniglie attorno al widget scelto.
+function box(){
+  const h=$('hs'),e=cur&&wEl(cur);h.hidden=!e||view!=='edit';if(h.hidden)return;
+  const W=trick.clientWidth,H=trick.clientHeight,u=W/412*cur.s,bw=e.offsetWidth*u+10,bh=e.offsetHeight*u+10,x=cur.x/100*W-bw/2,y=cur.y/100*H-bh/2;
+  h.style.cssText=`left:${x}px;top:${y}px;width:${bw}px;height:${bh}px`;
+  const cx=v=>Math.max(24,Math.min(W-24,v+x))-x,cy=v=>Math.max(24,Math.min(H-24,v+y))-y,[a,b,c]=h.children;   // sempre raggiungibili
+  a.style.left=cx(bw)+'px';a.style.top=cy(bh/2)+'px';b.style.left=cx(bw/2)+'px';b.style.top=cy(bh)+'px';c.style.left=cx(bw)+'px';c.style.top=cy(bh)+'px';
 }
-const sizeOut=()=>{const e=$('edS');e.previousElementSibling.textContent=e.value+'%';e.style.setProperty('--p',(e.value-e.min)/(e.max-e.min)*100+'%')};
+// Rimpicciolisce appena la scena e la sposta: il widget resta al centro dello spazio libero sopra il pannello.
+let keyb=0;
+function focusScene(){
+  if(view!=='edit')return;
+  const H=trick.clientHeight,k=(H-104)/H,top=12,dock=(cur?$('edPan'):$('edBar')).offsetHeight+keyb,free=H-dock-top-10;
+  let y=top;if(cur)y=Math.min(top,Math.max(top+free-H*k,top+free/2-cur.y/100*H*k));
+  $('scene').style.transform=`translateY(${y}px) scale(${k})`;
+  for(const d of document.querySelectorAll('.dock'))d.style.transform=keyb?`translateY(${-keyb}px)`:'';
+  box();
+}
+{ // la tastiera solleva il pannello
+  const vv=window.visualViewport,txt=()=>document.activeElement?.matches('#edF textarea,#edF input.inp:not([type=color])');
+  const upd=()=>{if(view!=='edit')return;const n=txt()?Math.max(0,trick.clientHeight-(vv?.height??innerHeight)):0;if(Math.abs(n-keyb)>4){keyb=n;focusScene()}};
+  vv?.addEventListener('resize',upd);
+  $('edF').addEventListener('focusin',()=>setTimeout(()=>{upd();if(txt()&&!keyb&&matchMedia('(pointer:coarse)').matches&&trick.clientHeight>=innerHeight-4){keyb=Math.round(trick.clientHeight*.4);focusScene()}},450));
+  $('edF').addEventListener('focusout',()=>setTimeout(()=>{if(!txt()&&keyb){keyb=0;focusScene()}},60));
+}
+const rows=[['edS',w=>Math.round(w.s*100),(w,v)=>w.s=v/100],['edW',w=>w.kx||100,(w,v)=>w.kx=v],['edH',w=>w.ky||100,(w,v)=>w.ky=v]];
+function sizeOut(){for(const[id,g]of rows){const e=$(id);e.value=g(cur);e.nextElementSibling.textContent=e.value+'%';e.style.setProperty('--p',(e.value-e.min)/(e.max-e.min)*100+'%')}}
+for(const[id,,set]of rows)$(id).addEventListener('input',e=>{set(cur,+e.target.value);sizeOut();redraw(cur);save()});
+$('edRst').addEventListener('click',()=>{cur.kx=cur.ky=100;sizeOut();redraw(cur);save()});
+const field=(w,[k,l,t,o])=>t==='check'?`<label class="tog wide" style="font-size:16px;font-weight:400"><span>${l}</span><input type="checkbox" data-k="${k}"${w[k]?' checked':''}><i></i></label>`
+  :`<label class="sel${k==='st'||t==='area'?' wide':''}"><span>${l}</span>${t==='select'?`<select data-k="${k}">${optList(o)}</select>`:t==='area'?`<textarea class="inp" rows="3" maxlength="300" data-k="${k}"></textarea>`:`<input class="inp" type="${t}" maxlength="60" data-k="${k}">`}</label>`;
+function setTab(t){tab=t;for(const p of $('edF').children)p.hidden=p.dataset.p!==t;$('edF').scrollTop=0}
+function select(w){
+  document.activeElement?.blur?.();keyb=0;cur=w;
+  $('edPan').hidden=!w;$('edBar').hidden=!!w;
+  if(w){
+    const F=WID[w.type].f,isTxt=f=>['text','number','area'].includes(f[2]),P=$('edF').children;
+    $('edN').textContent=WID[w.type].n;sizeOut();
+    P[1].innerHTML=F.filter(f=>!isTxt(f)).map(f=>field(w,f)).join('');P[2].innerHTML=F.filter(isTxt).map(f=>field(w,f)).join('');
+    $('edF').querySelectorAll('[data-k]').forEach(e=>{if(e.type!=='checkbox')e.value=w[e.dataset.k]});
+    const T=[['dim','Dimensioni'],['look','Aspetto'],['txt','Testi']].filter(([k])=>k!=='txt'||P[2].childElementCount);
+    if(!T.some(([k])=>k===tab))tab='dim';
+    $('edTabs').innerHTML=T.map(([k,n])=>`<label><input type="radio" name="edt" value="${k}"${k===tab?' checked':''}><span>${n}</span></label>`).join('');setTab(tab);
+  }
+  focusScene();
+}
+$('edTabs').addEventListener('change',e=>setTab(e.target.value));
 $('edF').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k||!cur)return;cur[k]=e.target.type==='checkbox'?e.target.checked:e.target.value;redraw(cur);save()});
-$('edF').addEventListener('focusin',e=>{if(e.target.matches('textarea,input:not([type=checkbox],[type=color])'))$('edPan').classList.add('up')});   // la tastiera non copre il campo
-$('edS').addEventListener('input',e=>{cur.s=e.target.value/100;sizeOut();redraw(cur);save()});
 $('edOk').addEventListener('click',()=>select(null));
 $('edDel').addEventListener('click',()=>{S.widgets=S.widgets.filter(w=>w!==cur);wEl(cur)?.remove();select(null);save()});
 $('edDup').addEventListener('click',()=>{const w={...cur,id:newId(),y:Math.min(94,cur.y+9)};S.widgets.push(w);wEl(cur).parentNode.append(widgetEl(w));select(w);save()});
@@ -955,29 +1051,38 @@ $('edGrid').addEventListener('click',e=>{
   const w={...WID[k].d,type:k,id:newId(),x:50,y:k==='app'?88:26+S.widgets.length%4*14,s:1};
   S.widgets.push(w);trick.querySelector('.wl').append(widgetEl(w));$('edSheet').hidden=true;select(w);save();
 });
-{ // trascinamento con un dito, dimensione con due
-  const pts=new Map();let st=null;
-  const begin=()=>{const a=[...pts.values()];st={x:a.reduce((s,p)=>s+p.x,0)/a.length,y:a.reduce((s,p)=>s+p.y,0)/a.length,d:a.length>1?Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y):0,wx:cur.x,wy:cur.y,ws:cur.s}};
+{ // un dito sposta, due ridimensionano, le maniglie cambiano larghezza, altezza o tutto
+  const pts=new Map();let st=null,grip='';
+  const k=()=>$('scene').getBoundingClientRect().width/trick.clientWidth;
+  const lim=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const begin=()=>{const a=[...pts.values()];st={x:a.reduce((s,p)=>s+p.x,0)/a.length,y:a.reduce((s,p)=>s+p.y,0)/a.length,d:a.length>1?Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y):0,wx:cur.x,wy:cur.y,ws:cur.s,kx:cur.kx||100,ky:cur.ky||100,k:k()};
+    const b=wEl(cur).getBoundingClientRect();st.bw=b.width;st.bh=b.height};
   trick.addEventListener('pointerdown',e=>{
     if(view!=='edit'||e.target.closest('#ed'))return;
-    const w=e.target.closest('.w');
-    if(!pts.size){if(!w)return select(null);if(wById(w.dataset.id)!==cur)select(wById(w.dataset.id))}
-    if(!cur||pts.size>1)return;
+    const h=e.target.closest('#hs i'),w=e.target.closest('.w');
+    if(!pts.size){grip=h?h.dataset.m:'';if(!h){if(!w)return select(null);if(wById(w.dataset.id)!==cur)select(wById(w.dataset.id))}}
+    if(!cur||pts.size>1||pts.size&&grip)return;
     try{trick.setPointerCapture(e.pointerId)}catch{}pts.set(e.pointerId,{x:e.clientX,y:e.clientY});begin();
   });
   trick.addEventListener('pointermove',e=>{
     if(!pts.has(e.pointerId)||!cur)return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
-    const a=[...pts.values()],x=a.reduce((s,p)=>s+p.x,0)/a.length,y=a.reduce((s,p)=>s+p.y,0)/a.length;
-    if(!trick.classList.contains('drag')&&a.length<2&&Math.hypot(x-st.x,y-st.y)<6)return;
+    const a=[...pts.values()],x=a.reduce((s,p)=>s+p.x,0)/a.length,y=a.reduce((s,p)=>s+p.y,0)/a.length,dx=x-st.x,dy=y-st.y;
+    if(grip){
+      if(grip==='x')cur.kx=Math.round(lim(st.kx*(1+2*dx/st.bw),40,220));
+      else if(grip==='y')cur.ky=Math.round(lim(st.ky*(1+2*dy/st.bh),40,300));
+      else cur.s=Math.round(lim(st.ws*(1+(dx/st.bw+dy/st.bh)),.3,2.5)*100)/100;
+      sizeOut();redraw(cur);return;
+    }
+    if(!trick.classList.contains('drag')&&a.length<2&&Math.hypot(dx,dy)<6)return;
     trick.classList.add('drag');
-    const lim=v=>Math.round(Math.max(0,Math.min(100,v))*10)/10;
-    cur.x=lim(st.wx+(x-st.x)/trick.clientWidth*100);cur.y=lim(st.wy+(y-st.y)/trick.clientHeight*100);
+    const pc=v=>Math.round(lim(v,0,100)*10)/10;
+    cur.x=pc(st.wx+dx/(trick.clientWidth*st.k)*100);cur.y=pc(st.wy+dy/(trick.clientHeight*st.k)*100);
     const mid=Math.abs(cur.x-50)<1.8;if(mid)cur.x=50;$('guide').hidden=!mid;
-    if(a.length>1&&st.d>10)cur.s=Math.round(Math.max(.3,Math.min(2.5,st.ws*Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)/st.d))*100)/100;
-    const el=wEl(cur);if(el){el.style.left=cur.x+'%';el.style.top=cur.y+'%';el.style.transform=`translate(-50%,-50%) scale(${cur.s})`}
+    if(a.length>1&&st.d>10)cur.s=Math.round(lim(st.ws*Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)/st.d,.3,2.5)*100)/100;
+    const el=wEl(cur);if(el){el.style.left=cur.x+'%';el.style.top=cur.y+'%';el.style.transform=`translate(-50%,-50%) scale(${cur.s})`}box();
   });
   const end=e=>{if(!pts.delete(e.pointerId))return;if(pts.size)return begin();
-    trick.classList.remove('drag');$('guide').hidden=true;if(cur){$('edS').value=cur.s*100;sizeOut();$('edPan').classList.toggle('up',cur.y>50);save()}};
+    grip='';trick.classList.remove('drag');$('guide').hidden=true;if(cur){sizeOut();focusScene();save()}};
   trick.addEventListener('pointerup',end);trick.addEventListener('pointercancel',end);
 }
 $('goEdit').addEventListener('click',()=>{if(!img)return toast('Prima inserisci uno sfondo.');cur=null;hideCard(main,0,0,true);go('edit');select(null);goFull()});
@@ -992,7 +1097,7 @@ $('sw').innerHTML=Object.entries(COLORS).map(([k,v])=>`<label><input type="radio
 const modeList=(o,n)=>Object.entries(o).map(([k,v])=>`<label><input type="radio" name="${n}" value="${k}">${modeIcon(k)}<span><strong>${v[0]}</strong><small>${v[1]}</small></span><i></i></label>`).join('');
 $('modes').innerHTML=modeList(MODES,'mode');$('offs').innerHTML=modeList(OFFS,'off');
 $('vals').innerHTML=NAMES.map((n,i)=>`<li>${two(i+1)}<b>${n}</b></li>`).join('');
-const FIELDS=[...document.querySelectorAll('#barra input,#barra select,#carta input,#carta select,#sfondo input[type=range],#back,#offSec,#cool,#coolSec')];
+const FIELDS=[...document.querySelectorAll('#barra input,#barra select,#carta input,#carta select,#sfondo input[type=range],#back,#offSec,#hold,#holdSec,#cool,#coolSec')];
 const radios=n=>document.querySelectorAll(`[name=${n}]`);
 function fill(){
   for(const e of FIELDS){
@@ -1003,9 +1108,32 @@ function fill(){
   radios('bg').forEach(e=>e.checked=e.value===(S.bgMode||'shot'));
   radios('color').forEach(e=>e.checked=e.value===S.color);$('custom').value=S.color;
   radios('mode').forEach(e=>e.checked=e.value===S.mode);radios('off').forEach(e=>e.checked=e.value===S.off);$('secRow').hidden=S.off!=='timer';
-  $('coolRow').hidden=!S.cool;$('whenRow').hidden=S.mode==='touch'||$('modes').hidden;$('wText').textContent=whenText();
-  const many=isPinch()?'le dita':'il dito';$('wDown').textContent='Appoggio '+many;$('wUp').textContent='Alzo '+many;
+  $('coolRow').hidden=!S.cool;$('holdBox').hidden=S.off==='timer';$('holdRow').hidden=!S.hold;$('dragNote').hidden=S.off!=='drag';$('whenRow').hidden=S.mode==='touch'||$('modes').hidden;$('wText').textContent=whenText();
   radios('when').forEach(e=>e.checked=e.value===S.when[S.mode]);
+}
+{ // Cursori: scorrere la pagina o toccarli per sbaglio non cambia il valore
+  let d=null;
+  const set=v=>{const o=d.r.value;d.r.value=v;if(d.r.value!==o)d.r.dispatchEvent(new Event('input',{bubbles:true}))};
+  addEventListener('pointerdown',e=>{
+    const f=e.target.closest?.('.f'),r=f?.querySelector('input[type=range]');if(!r||!e.isPrimary)return;
+    const b=r.getBoundingClientRect();if(e.clientY<b.top-4||e.clientY>b.bottom+4)return;
+    d={f,r,id:e.pointerId,x:e.clientX,y:e.clientY,v:+r.value,k:(r.max-r.min)/(b.width-26),on:false};
+  });
+  addEventListener('pointermove',e=>{
+    if(!d||e.pointerId!==d.id)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;
+    if(!d.on){
+      if(Math.abs(dy)>10&&Math.abs(dy)>=Math.abs(dx))return void(d=null);
+      if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(dy)*1.5)return;
+      d.on=true;d.x=e.clientX;d.f.classList.add('on');try{d.f.setPointerCapture(d.id)}catch{}return;
+    }
+    set(d.v+dx*d.k);
+  });
+  const end=e=>{
+    if(!d||e.pointerId!==d.id)return;
+    if(d.on){d.f.classList.remove('on');if(e.type==='pointercancel')set(d.v);d.r.dispatchEvent(new Event('change',{bubbles:true}))}
+    d=null;
+  };
+  addEventListener('pointerup',end);addEventListener('pointercancel',end);
 }
 let raf=0;
 for(const e of FIELDS)e.addEventListener('input',()=>{
@@ -1046,7 +1174,9 @@ $('ver').textContent='Versione '+(self.VERSION||'');
 
 /* ---------- Avvio ---------- */
 (async()=>{
-  await loadSettings();let bad=false,menu=false;
+  await loadSettings();
+  if(!MODES[S.mode])S.mode='swipe';if(!OFFS[S.off])S.off='swipe2';   // gesti tolti nelle versioni nuove
+  let bad=false,menu=false;
   try{const b=await getShot();if(b)shot=await loadImg(b)}catch{bad=true}
   if(!S.bgMode&&shot)S.bgMode='shot';                          // dati della versione 1.0.2
   if(shot&&!S.shotW){S.shotW=iw(shot);S.shotH=ih(shot)}
@@ -1054,7 +1184,7 @@ $('ver').textContent='Versione '+(self.VERSION||'');
   try{menu=!!sessionStorage.getItem('menu');sessionStorage.removeItem('menu')}catch{} // ricarica da aggiornamento: resta nel menu
   if(img&&!menu)openTrick();else show('home');
   if(bad&&S.bgMode!=='color')toast('Lo screenshot salvato non è più leggibile: caricalo di nuovo. Le impostazioni sono rimaste.');
-  tick();
+  tick();document.fonts?.ready.then(()=>{if(S.widgets.length)refresh()});
   try{const b=await navigator.getBattery(),f=()=>{realBat=Math.round(b.level*100);fill();if(view!=='carta'&&view!=='sfondo')refresh()};b.addEventListener('levelchange',f);f()}catch{}
 })();
 /*PWA*/
